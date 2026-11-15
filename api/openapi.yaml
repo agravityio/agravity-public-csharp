@@ -102,7 +102,7 @@ info:
     >support@agravity.io</a> or visit <a href=\"https://agravity.io\">https://agravity.io</a>.</p><br/><p>Copyright\
     \ © Agravity GmbH 2026. All Rights Reserved</p>"
   title: Agravity OpenAPI Documentation - Public Functions
-  version: 12.0.0
+  version: 12.0.1
 servers:
 - url: http://localhost:7072/api
 paths:
@@ -1706,9 +1706,9 @@ paths:
             schema:
               $ref: "#/components/schemas/asset"
         description: "This endpoint creates an unique asset ID and adds the information\
-          \ to the database. An optional \"id\" sets a custom asset id; the id of\
-          \ a deleted asset is reused: the deleted asset is purged and can no longer\
-          \ be restored."
+          \ to the database. An optional \"id\" sets a custom asset id (\"a\" followed\
+          \ by 24 letters or digits); the id of a deleted asset is reused: the deleted\
+          \ asset is purged and can no longer be restored."
         required: true
       responses:
         "201":

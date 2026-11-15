@@ -449,7 +449,7 @@ namespace Example
 
             var apiInstance = new PublicAssetManagementApi(config);
             var collectionid = "collectionid_example";  // string | The ID of the collection where this assets should be assigned.
-            var asset = new Asset(); // Asset | This endpoint creates an unique asset ID and adds the information to the database. An optional \"id\" sets a custom asset id; the id of a deleted asset is reused: the deleted asset is purged and can no longer be restored.
+            var asset = new Asset(); // Asset | This endpoint creates an unique asset ID and adds the information to the database. An optional \"id\" sets a custom asset id (\"a\" followed by 24 letters or digits); the id of a deleted asset is reused: the deleted asset is purged and can no longer be restored.
             var translations = true;  // bool? | When default language should be returned and the translation dictionary is delivered. (Ignores the \"Accept-Language\" header) (optional) 
             var acceptLanguage = "acceptLanguage_example";  // string | The requested language of the response. If not matching it falls back to default language. (optional) 
 
@@ -493,7 +493,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **collectionid** | **string** | The ID of the collection where this assets should be assigned. |  |
-| **asset** | [**Asset**](Asset.md) | This endpoint creates an unique asset ID and adds the information to the database. An optional \&quot;id\&quot; sets a custom asset id; the id of a deleted asset is reused: the deleted asset is purged and can no longer be restored. |  |
+| **asset** | [**Asset**](Asset.md) | This endpoint creates an unique asset ID and adds the information to the database. An optional \&quot;id\&quot; sets a custom asset id (\&quot;a\&quot; followed by 24 letters or digits); the id of a deleted asset is reused: the deleted asset is purged and can no longer be restored. |  |
 | **translations** | **bool?** | When default language should be returned and the translation dictionary is delivered. (Ignores the \&quot;Accept-Language\&quot; header) | [optional]  |
 | **acceptLanguage** | **string** | The requested language of the response. If not matching it falls back to default language. | [optional]  |
 

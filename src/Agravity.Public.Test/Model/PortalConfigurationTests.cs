@@ -191,6 +191,15 @@ namespace Agravity.Public.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'Domain'
+        /// </summary>
+        [Fact]
+        public void DomainTest()
+        {
+            // TODO unit test for the property 'Domain'
+        }
+
+        /// <summary>
         /// Test the property 'Links'
         /// </summary>
         [Fact]

@@ -12,7 +12,7 @@ All URIs are relative to *http://localhost:7072/api*
 
 
 
-Lists config value only for frontend stored in config table. Optional to filter for custom values only.
+Lists config value only for frontend stored in config table. Optional to filter for custom values only. Without customonly the list also contains the authentication discovery entries AUTH_CLIENT_ID, AUTH_TENANT_ID, AUTH_EXTERNAL and AUTH_AUTHORITY (computed from the environment).
 
 ### Example
 ```csharp

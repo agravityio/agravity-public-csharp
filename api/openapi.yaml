@@ -102,7 +102,7 @@ info:
     >support@agravity.io</a> or visit <a href=\"https://agravity.io\">https://agravity.io</a>.</p><br/><p>Copyright\
     \ © Agravity GmbH 2026. All Rights Reserved</p>"
   title: Agravity OpenAPI Documentation - Public Functions
-  version: 12.0.1
+  version: 12.0.2
 servers:
 - url: http://localhost:7072/api
 paths:
@@ -3635,8 +3635,10 @@ paths:
       - Public Collection Type Item Management
   /config/frontend:
     get:
-      description: Lists config value only for frontend stored in config table. Optional
-        to filter for custom values only.
+      description: "Lists config value only for frontend stored in config table. Optional\
+        \ to filter for custom values only. Without customonly the list also contains\
+        \ the authentication discovery entries AUTH_CLIENT_ID, AUTH_TENANT_ID, AUTH_EXTERNAL\
+        \ and AUTH_AUTHORITY (computed from the environment)."
       operationId: HttpConfigGetFrontendAll
       parameters:
       - description: This returns only the custom created configurations.
@@ -10756,6 +10758,7 @@ components:
         allowed_origins:
         - allowed_origins
         - allowed_origins
+        domain: domain
         links:
           conditions: conditions
           privacy: privacy
@@ -10820,6 +10823,9 @@ components:
             type: string
           nullable: true
           type: array
+        domain:
+          nullable: true
+          type: string
         links:
           $ref: "#/components/schemas/portalLinks"
         theme:
@@ -11204,6 +11210,7 @@ components:
         allowed_origins:
         - allowed_origins
         - allowed_origins
+        domain: domain
         links:
           conditions: conditions
           privacy: privacy
@@ -11293,6 +11300,9 @@ components:
             type: string
           nullable: true
           type: array
+        domain:
+          nullable: true
+          type: string
         links:
           $ref: "#/components/schemas/portalLinks"
         theme:

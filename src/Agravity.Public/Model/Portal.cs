@@ -45,6 +45,7 @@ namespace Agravity.Public.Model
         /// <param name="allowedFormats">allowedFormats.</param>
         /// <param name="assetIconRules">assetIconRules.</param>
         /// <param name="allowedOrigins">allowedOrigins.</param>
+        /// <param name="domain">domain.</param>
         /// <param name="links">links.</param>
         /// <param name="theme">theme.</param>
         /// <param name="name">name.</param>
@@ -57,7 +58,7 @@ namespace Agravity.Public.Model
         /// <param name="modifiedBy">modifiedBy.</param>
         /// <param name="pk">pk.</param>
         /// <param name="etag">etag.</param>
-        public Portal(string id = default, string entityType = default, PortalAuthentication authentication = default, string languages = default, List<PortalFields> fields = default, string filter = default, List<string> limitIds = default, List<SharedAllowedFormat> allowedFormats = default, List<AssetIconRule> assetIconRules = default, List<string> allowedOrigins = default, PortalLinks links = default, PortalTheme theme = default, string name = default, string description = default, Dictionary<string, object> addProperties = default, string status = default, DateTime? createdDate = default, string createdBy = default, DateTime? modifiedDate = default, string modifiedBy = default, string pk = default, string etag = default)
+        public Portal(string id = default, string entityType = default, PortalAuthentication authentication = default, string languages = default, List<PortalFields> fields = default, string filter = default, List<string> limitIds = default, List<SharedAllowedFormat> allowedFormats = default, List<AssetIconRule> assetIconRules = default, List<string> allowedOrigins = default, string domain = default, PortalLinks links = default, PortalTheme theme = default, string name = default, string description = default, Dictionary<string, object> addProperties = default, string status = default, DateTime? createdDate = default, string createdBy = default, DateTime? modifiedDate = default, string modifiedBy = default, string pk = default, string etag = default)
         {
             this.Id = id;
             this.EntityType = entityType;
@@ -69,6 +70,7 @@ namespace Agravity.Public.Model
             this.AllowedFormats = allowedFormats;
             this.AssetIconRules = assetIconRules;
             this.AllowedOrigins = allowedOrigins;
+            this.Domain = domain;
             this.Links = links;
             this.Theme = theme;
             this.Name = name;
@@ -142,6 +144,12 @@ namespace Agravity.Public.Model
         /// </summary>
         [DataMember(Name = "allowed_origins", EmitDefaultValue = true)]
         public List<string> AllowedOrigins { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Domain
+        /// </summary>
+        [DataMember(Name = "domain", EmitDefaultValue = true)]
+        public string Domain { get; set; }
 
         /// <summary>
         /// Gets or Sets Links
@@ -233,6 +241,7 @@ namespace Agravity.Public.Model
             sb.Append("  AllowedFormats: ").Append(AllowedFormats).Append("\n");
             sb.Append("  AssetIconRules: ").Append(AssetIconRules).Append("\n");
             sb.Append("  AllowedOrigins: ").Append(AllowedOrigins).Append("\n");
+            sb.Append("  Domain: ").Append(Domain).Append("\n");
             sb.Append("  Links: ").Append(Links).Append("\n");
             sb.Append("  Theme: ").Append(Theme).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");

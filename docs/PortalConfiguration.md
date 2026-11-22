@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **AllowedFormats** | [**List&lt;SharedAllowedFormat&gt;**](SharedAllowedFormat.md) |  | [optional] 
 **AssetIconRules** | [**List&lt;AssetIconRule&gt;**](AssetIconRule.md) |  | [optional] 
 **AllowedOrigins** | **List&lt;string&gt;** |  | [optional] 
+**Domain** | **string** |  | [optional] 
 **Links** | [**PortalLinks**](PortalLinks.md) |  | [optional] 
 **Theme** | [**PortalTheme**](PortalTheme.md) |  | [optional] 
 **Name** | **string** |  | [optional] 

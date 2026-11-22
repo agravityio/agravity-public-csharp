@@ -31,7 +31,7 @@ namespace Agravity.Public.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Lists config value only for frontend stored in config table. Optional to filter for custom values only.
+        /// Lists config value only for frontend stored in config table. Optional to filter for custom values only. Without customonly the list also contains the authentication discovery entries AUTH_CLIENT_ID, AUTH_TENANT_ID, AUTH_EXTERNAL and AUTH_AUTHORITY (computed from the environment).
         /// </remarks>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="customonly">This returns only the custom created configurations. (optional)</param>
@@ -43,7 +43,7 @@ namespace Agravity.Public.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Lists config value only for frontend stored in config table. Optional to filter for custom values only.
+        /// Lists config value only for frontend stored in config table. Optional to filter for custom values only. Without customonly the list also contains the authentication discovery entries AUTH_CLIENT_ID, AUTH_TENANT_ID, AUTH_EXTERNAL and AUTH_AUTHORITY (computed from the environment).
         /// </remarks>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="customonly">This returns only the custom created configurations. (optional)</param>
@@ -63,7 +63,7 @@ namespace Agravity.Public.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Lists config value only for frontend stored in config table. Optional to filter for custom values only.
+        /// Lists config value only for frontend stored in config table. Optional to filter for custom values only. Without customonly the list also contains the authentication discovery entries AUTH_CLIENT_ID, AUTH_TENANT_ID, AUTH_EXTERNAL and AUTH_AUTHORITY (computed from the environment).
         /// </remarks>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="customonly">This returns only the custom created configurations. (optional)</param>
@@ -76,7 +76,7 @@ namespace Agravity.Public.Api
         /// 
         /// </summary>
         /// <remarks>
-        /// Lists config value only for frontend stored in config table. Optional to filter for custom values only.
+        /// Lists config value only for frontend stored in config table. Optional to filter for custom values only. Without customonly the list also contains the authentication discovery entries AUTH_CLIENT_ID, AUTH_TENANT_ID, AUTH_EXTERNAL and AUTH_AUTHORITY (computed from the environment).
         /// </remarks>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="customonly">This returns only the custom created configurations. (optional)</param>
@@ -205,7 +205,7 @@ namespace Agravity.Public.Api
         }
 
         /// <summary>
-        ///  Lists config value only for frontend stored in config table. Optional to filter for custom values only.
+        ///  Lists config value only for frontend stored in config table. Optional to filter for custom values only. Without customonly the list also contains the authentication discovery entries AUTH_CLIENT_ID, AUTH_TENANT_ID, AUTH_EXTERNAL and AUTH_AUTHORITY (computed from the environment).
         /// </summary>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="customonly">This returns only the custom created configurations. (optional)</param>
@@ -218,7 +218,7 @@ namespace Agravity.Public.Api
         }
 
         /// <summary>
-        ///  Lists config value only for frontend stored in config table. Optional to filter for custom values only.
+        ///  Lists config value only for frontend stored in config table. Optional to filter for custom values only. Without customonly the list also contains the authentication discovery entries AUTH_CLIENT_ID, AUTH_TENANT_ID, AUTH_EXTERNAL and AUTH_AUTHORITY (computed from the environment).
         /// </summary>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="customonly">This returns only the custom created configurations. (optional)</param>
@@ -273,7 +273,7 @@ namespace Agravity.Public.Api
         }
 
         /// <summary>
-        ///  Lists config value only for frontend stored in config table. Optional to filter for custom values only.
+        ///  Lists config value only for frontend stored in config table. Optional to filter for custom values only. Without customonly the list also contains the authentication discovery entries AUTH_CLIENT_ID, AUTH_TENANT_ID, AUTH_EXTERNAL and AUTH_AUTHORITY (computed from the environment).
         /// </summary>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="customonly">This returns only the custom created configurations. (optional)</param>
@@ -287,7 +287,7 @@ namespace Agravity.Public.Api
         }
 
         /// <summary>
-        ///  Lists config value only for frontend stored in config table. Optional to filter for custom values only.
+        ///  Lists config value only for frontend stored in config table. Optional to filter for custom values only. Without customonly the list also contains the authentication discovery entries AUTH_CLIENT_ID, AUTH_TENANT_ID, AUTH_EXTERNAL and AUTH_AUTHORITY (computed from the environment).
         /// </summary>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="customonly">This returns only the custom created configurations. (optional)</param>

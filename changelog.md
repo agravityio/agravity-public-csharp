@@ -10,12 +10,13 @@ It will be upgraded when the Agravity Backend is upgraded and will have the same
 
 ## AgravityAPI <a name="12.0.2"/> [12.0.2](https://www.nuget.org/packages/Agravity.Public/12.0.2) (2026-11-22)
 
-- #2012 Portal: new property `domain`; the portal update also changes `domain` and `allowed_origins`
-- #2067 Asset icon rules: `operator` is returned in upper case (`EQUALS`, `NOTEQUALS`, `CONTAINS`, `STARTSWITH`, `GREATERTHAN`, `LESSTHAN`, `BETWEEN`); any casing is accepted
-- #2068 Collection type items: item ids have at most 128 characters; ids generated from long names are cut, a longer requested id is rejected with 400
-- #2042 Unhandled Azure errors answer 500 instead of the upstream status; a too large request body answers 413 instead of 400
-- #2063 The anonymous portal configuration no longer returns `created_by` / `modified_by` of its items
+- #2012 Portal (`GET /portals/{id}`, `GET /portals/{id}/config`): new property `domain`
+- #2067 Asset icon rules of a portal: `operator` is returned in upper case (`EQUALS`, `NOTEQUALS`, `CONTAINS`, `STARTSWITH`, `GREATERTHAN`, `LESSTHAN`, `BETWEEN`)
+- #2063 `GET /portals/{id}/config`: the items, SDLs and download formats no longer contain `created_by` / `modified_by` (and the download formats no operations)
 - #2079 `GET /config/frontend` returns the authentication discovery (`AUTH_CLIENT_ID`, `AUTH_TENANT_ID`, `AUTH_EXTERNAL`, `AUTH_AUTHORITY`)
+- #2019 Search: `custom` no longer contains values of items that are not searchable
+- #2065 Portal search: facets configured in slash form (`orig_blob/extension`, `custom/x`) are returned
+- #2042 Unhandled Azure errors answer 500 instead of the upstream status; a too large request body answers 413 instead of 400
 
 ## AgravityAPI <a name="12.0.1"/> [12.0.1](https://www.nuget.org/packages/Agravity.Public/12.0.1) (2026-11-16)
 

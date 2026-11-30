@@ -10,16 +10,17 @@
 		<AssemblyTitle>Agravity Public API library</AssemblyTitle>
 		<NeutralLanguage>en-US</NeutralLanguage>
 		<PackageTags>
-			microsoft;azure;cosmos;cosmosdb;documentdb;docdb;nosql;azureofficial;dotnetcore;netcore;netstandard
+			agravity;dam;digital-asset-management;assets;api-client;sdk;rest;openapi;dotnet;netstandard
 		</PackageTags>
-		<Description>The Agravity Public API which is created via openapi-generator.</Description>
+		<Description>Official .NET client for the Agravity Public API: assets, collections, search, sharing, portals and more of the Agravity digital asset management platform.</Description>
 		<Copyright>Copyright Agravity GmbH</Copyright>
 		<RootNamespace>Agravity.Public</RootNamespace>
 		<Version>12.0.2</Version>
 		<PackageProjectUrl>https://github.com/agravityio/agravity-public-csharp</PackageProjectUrl>
 		<PackageIcon>icon.png</PackageIcon>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
-		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<!-- Hand-written NuGet page; README.md is generated and contains raw HTML that nuget.org does not render. -->
+		<PackageReadmeFile>NUGET-README.md</PackageReadmeFile>
 		<DocumentationFile>bin\$(Configuration)\$(TargetFramework)\Agravity.Public.xml</DocumentationFile>
 		<RepositoryUrl>https://github.com/agravityio/agravity-public-csharp</RepositoryUrl>
 		<RepositoryType>git</RepositoryType>
@@ -54,15 +55,10 @@
 
 	<ItemGroup>
 		<None Include="..\..\icon.png" Pack="true" PackagePath="\" Link="icon.png" Visible="false" />
-		<None Include="README.md" Pack="true" PackagePath="\" />
+		<None Include="..\..\NUGET-README.md" Pack="true" PackagePath="\" Link="NUGET-README.md" Visible="false" />
 		<None Remove="System.Web" />
 	</ItemGroup>
 
-	<ItemGroup>
-		<Content Include="README.md">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</Content>
-	</ItemGroup>
 	<ItemGroup>
 		<Reference Include="System.Web" />
 	</ItemGroup>

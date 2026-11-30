@@ -2,13 +2,11 @@
 
 ## Decision Summary
 
-This repository should not use Strong Name Signing.
+This repository uses Strong Name Signing with the public key token `ed79167b0b08c6ed`.
 
-The current codebase does not show any technical dependency on a strong name identity:
+Versions 11.1.0 to 12.0.2 were published without a strong name. Strong-named .NET Framework hosts, for example SolidWorks add-ins, then fail to load the package with `0x80131044` ("A strong name assembly is required"). Strong naming was restored in 12.0.3 with the original key, so the assembly identity matches 11.0.x again.
 
-- No `InternalsVisibleTo` attributes reference a public key.
-- No project files require a strong name token.
-- The solution builds successfully after removing the strong name configuration.
+The key file `AgravityKeyFile.snk` is committed in the repository root, as Microsoft recommends for open-source libraries: a strong name is an identity, not a security feature. The release workflow fails if a built `Agravity.Public.dll` does not carry the expected token.
 
 The recommended release model is:
 
@@ -36,7 +34,7 @@ Disadvantages:
 
 Recommendation for this repository:
 
-- Remove it completely.
+- Keep it, with the key committed in the repository and verified in CI.
 
 ### NuGet Package Signing
 
@@ -131,7 +129,7 @@ This repository now uses the following controls:
 - Source Link metadata for repository provenance.
 - Locked package restore in CI.
 - Secrets isolated to GitHub Actions runtime and Azure Key Vault.
-- No strong name key, PFX, or SNK dependency in the solution projects.
+- Strong name key committed in the repository; no PFX or other signing secret.
 
 ## Why a Code-Signing Certificate Is Not Worth It Here
 
@@ -167,7 +165,7 @@ Add a certificate only when one of these becomes true:
 
 Adopt the following architecture decision:
 
-- No Strong Name Signing.
+- Strong Name Signing with the committed key (token `ed79167b0b08c6ed`).
 - No code-signing certificate.
 - No author package signing for now.
 - GitHub Actions workflow as the only release path.

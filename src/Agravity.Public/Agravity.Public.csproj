@@ -37,6 +37,9 @@
 		<IncludeSource>false</IncludeSource>
 		<RootNamespace>Agravity.Public</RootNamespace>
 		<NoWarn>NU5125;MSB3245;MSB3243</NoWarn>
+		<!-- Strong name (PublicKeyToken ed79167b0b08c6ed) is required by strong-named .NET Framework hosts such as SolidWorks add-ins. -->
+		<SignAssembly>true</SignAssembly>
+		<AssemblyOriginatorKeyFile>..\..\AgravityKeyFile.snk</AssemblyOriginatorKeyFile>
 	</PropertyGroup>
 
 	<ItemGroup>

@@ -67,6 +67,16 @@ jobs:
         run: |
           dotnet build '${{ env.SOLUTION_FILE }}' --configuration '${{ env.BUILD_CONFIGURATION }}' --no-restore /p:Version=${{ steps.version.outputs.package_version }} /p:ContinuousIntegrationBuild=true
 
+      - name: Verify strong name
+        shell: pwsh
+        run: |
+          $dlls = Get-ChildItem 'src/Agravity.Public/bin/${{ env.BUILD_CONFIGURATION }}' -Recurse -Filter Agravity.Public.dll
+          if (-not $dlls) { throw 'No Agravity.Public.dll found.' }
+          foreach ($dll in $dlls) {
+            $token = -join ([System.Reflection.AssemblyName]::GetAssemblyName($dll.FullName).GetPublicKeyToken() | ForEach-Object { $_.ToString('x2') })
+            if ($token -ne 'ed79167b0b08c6ed') { throw "$($dll.FullName) has PublicKeyToken '$token', expected ed79167b0b08c6ed." }
+          }
+
       - name: Run tests
         shell: pwsh
         run: |

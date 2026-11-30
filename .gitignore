@@ -211,6 +211,7 @@ PublishScripts/
 *.nuget.targets
 # Strong Name files
 *.snk
+!/AgravityKeyFile.snk
 
 # Microsoft Azure Build Output
 csx/

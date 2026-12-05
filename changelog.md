@@ -8,6 +8,11 @@ The format is based on [Keep a changelog](https://keepachangelog.com/en/1.0.0/),
 and this project does not adheres to [Semantic versioning](https://semver.org/spec/v2.0.0.html).
 It will be upgraded when the Agravity Backend is upgraded and will have the same version.
 
+## AgravityAPI <a name="12.0.3"/> [12.0.3](https://www.nuget.org/packages/Agravity.Public/12.0.3) (2026-11-30)
+
+- Restore strong name signing (PublicKeyToken ed79167b0b08c6ed)
+  - Versions 11.1.0 to 12.0.2 were published without a strong name, so consumers requiring strong-named assemblies could not use them. Re-enable SignAssembly in Agravity.Public.csproj
+
 ## AgravityAPI <a name="12.0.2"/> [12.0.2](https://www.nuget.org/packages/Agravity.Public/12.0.2) (2026-11-22)
 
 - #2012 Portal (`GET /portals/{id}`, `GET /portals/{id}/config`): new property `domain`
@@ -1160,6 +1165,7 @@ Below is a list of any know issues affecting the [recommended minimum version](#
 
 | Issue | Impact | Mitigation | Tracking link |
 | ----- | ------ | ---------- | ------------- |
+
 
 
 

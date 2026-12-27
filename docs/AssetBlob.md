@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 **Height** | **int?** |  | [optional] 
 **Maxwidthheight** | **int?** |  | [optional] 
 **Quality** | **double?** |  | [optional] 
-**Orientation** | **string** |  | [optional] [default to OrientationEnum.PORTRAIT]
+**Orientation** | **string** |  | [optional] 
 **Colorspace** | **string** |  | [optional] 
 **Profile** | **string** |  | [optional] 
 **Transparency** | **bool?** |  | [optional] 
@@ -52,8 +52,8 @@ Name | Type | Description | Notes
 **UploadedDate** | **DateTime?** |  | [optional] 
 **UploadedBy** | **string** |  | [optional] 
 **C2pa** | [**AssetBlobC2pa**](AssetBlobC2pa.md) |  | [optional] 
-**AiContent** | **string** |  | [optional] [default to AiContentEnum.None]
-**AiContentSource** | **string** |  | [optional] [default to AiContentSourceEnum.C2pa]
+**AiContent** | **string** |  | [optional] 
+**AiContentSource** | **string** |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

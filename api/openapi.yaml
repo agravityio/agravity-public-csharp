@@ -7136,7 +7136,6 @@ components:
           nullable: true
           type: number
         orientation:
-          default: PORTRAIT
           enum:
           - PORTRAIT
           - LANDSCAPE
@@ -7259,7 +7258,6 @@ components:
         c2pa:
           $ref: "#/components/schemas/assetBlobC2pa"
         ai_content:
-          default: None
           enum:
           - None
           - AiModified
@@ -7267,7 +7265,6 @@ components:
           nullable: true
           type: string
         ai_content_source:
-          default: C2pa
           enum:
           - C2pa
           - Manual
@@ -9842,7 +9839,6 @@ components:
           nullable: true
           type: string
         ai_watermark_position:
-          default: None
           enum:
           - None
           - TopLeft

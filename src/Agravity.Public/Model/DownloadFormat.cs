@@ -86,7 +86,7 @@ namespace Agravity.Public.Model
         /// <param name="origin">origin.</param>
         /// <param name="fallbackThumb">fallbackThumb.</param>
         /// <param name="targetFilename">targetFilename.</param>
-        /// <param name="aiWatermarkPosition">aiWatermarkPosition (default to AiWatermarkPositionEnum.None).</param>
+        /// <param name="aiWatermarkPosition">aiWatermarkPosition.</param>
         /// <param name="translations">translations.</param>
         /// <param name="permissions">permissions.</param>
         /// <param name="name">name.</param>
@@ -99,7 +99,7 @@ namespace Agravity.Public.Model
         /// <param name="modifiedBy">modifiedBy.</param>
         /// <param name="pk">pk.</param>
         /// <param name="etag">etag.</param>
-        public DownloadFormat(string id = default, string entityType = default, List<DynamicImageOperation> operations = default, string extension = default, string assetType = default, string origin = default, bool? fallbackThumb = default, string targetFilename = default, AiWatermarkPositionEnum? aiWatermarkPosition = AiWatermarkPositionEnum.None, Dictionary<string, Dictionary<string, object>> translations = default, List<PermissionEntity> permissions = default, string name = default, string description = default, Dictionary<string, object> addProperties = default, string status = default, DateTime? createdDate = default, string createdBy = default, DateTime? modifiedDate = default, string modifiedBy = default, string pk = default, string etag = default)
+        public DownloadFormat(string id = default, string entityType = default, List<DynamicImageOperation> operations = default, string extension = default, string assetType = default, string origin = default, bool? fallbackThumb = default, string targetFilename = default, AiWatermarkPositionEnum? aiWatermarkPosition = default, Dictionary<string, Dictionary<string, object>> translations = default, List<PermissionEntity> permissions = default, string name = default, string description = default, Dictionary<string, object> addProperties = default, string status = default, DateTime? createdDate = default, string createdBy = default, DateTime? modifiedDate = default, string modifiedBy = default, string pk = default, string etag = default)
         {
             this.Id = id;
             this.EntityType = entityType;

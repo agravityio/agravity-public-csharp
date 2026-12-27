@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **Origin** | **string** |  | [optional] 
 **FallbackThumb** | **bool?** |  | [optional] 
 **TargetFilename** | **string** |  | [optional] 
-**AiWatermarkPosition** | **string** |  | [optional] [default to AiWatermarkPositionEnum.None]
+**AiWatermarkPosition** | **string** |  | [optional] 
 **Translations** | **Dictionary&lt;string, Dictionary&lt;string, Object&gt;&gt;** |  | [optional] 
 **Permissions** | [**List&lt;PermissionEntity&gt;**](PermissionEntity.md) |  | [optional] 
 **Name** | **string** |  | [optional] 

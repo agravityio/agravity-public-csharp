@@ -189,7 +189,7 @@ namespace Agravity.Public.Model
         /// <param name="height">height.</param>
         /// <param name="maxwidthheight">maxwidthheight.</param>
         /// <param name="quality">quality.</param>
-        /// <param name="orientation">orientation (default to OrientationEnum.PORTRAIT).</param>
+        /// <param name="orientation">orientation.</param>
         /// <param name="colorspace">colorspace.</param>
         /// <param name="profile">profile.</param>
         /// <param name="transparency">transparency.</param>
@@ -225,9 +225,9 @@ namespace Agravity.Public.Model
         /// <param name="uploadedDate">uploadedDate.</param>
         /// <param name="uploadedBy">uploadedBy.</param>
         /// <param name="c2pa">c2pa.</param>
-        /// <param name="aiContent">aiContent (default to AiContentEnum.None).</param>
-        /// <param name="aiContentSource">aiContentSource (default to AiContentSourceEnum.C2pa).</param>
-        public AssetBlob(BlobTypeEnum? blobType = BlobTypeEnum.UNKNOWN, string name = default, string container = default, long? size = default, string extension = default, string contentType = default, string md5 = default, Dictionary<string, object> addData = default, int? width = default, int? height = default, int? maxwidthheight = default, double? quality = default, OrientationEnum? orientation = OrientationEnum.PORTRAIT, string colorspace = default, string profile = default, bool? transparency = default, string mode = default, string target = default, string filter = default, double? dpiX = default, double? dpiY = default, string perhash = default, string dominantcolor = default, int? depth = default, bool? animated = default, int? duration = default, string videocodec = default, int? videobitrate = default, double? fps = default, string colormode = default, string audiocodec = default, string audiosamplerate = default, string audiochanneloutput = default, int? audiobitrate = default, string author = default, string title = default, string language = default, int? wordcount = default, int? pages = default, string encodingName = default, string encodingCode = default, string url = default, string sizeReadable = default, bool? downloadable = default, DateTime? expires = default, DateTime? uploadedDate = default, string uploadedBy = default, AssetBlobC2pa c2pa = default, AiContentEnum? aiContent = AiContentEnum.None, AiContentSourceEnum? aiContentSource = AiContentSourceEnum.C2pa)
+        /// <param name="aiContent">aiContent.</param>
+        /// <param name="aiContentSource">aiContentSource.</param>
+        public AssetBlob(BlobTypeEnum? blobType = BlobTypeEnum.UNKNOWN, string name = default, string container = default, long? size = default, string extension = default, string contentType = default, string md5 = default, Dictionary<string, object> addData = default, int? width = default, int? height = default, int? maxwidthheight = default, double? quality = default, OrientationEnum? orientation = default, string colorspace = default, string profile = default, bool? transparency = default, string mode = default, string target = default, string filter = default, double? dpiX = default, double? dpiY = default, string perhash = default, string dominantcolor = default, int? depth = default, bool? animated = default, int? duration = default, string videocodec = default, int? videobitrate = default, double? fps = default, string colormode = default, string audiocodec = default, string audiosamplerate = default, string audiochanneloutput = default, int? audiobitrate = default, string author = default, string title = default, string language = default, int? wordcount = default, int? pages = default, string encodingName = default, string encodingCode = default, string url = default, string sizeReadable = default, bool? downloadable = default, DateTime? expires = default, DateTime? uploadedDate = default, string uploadedBy = default, AssetBlobC2pa c2pa = default, AiContentEnum? aiContent = default, AiContentSourceEnum? aiContentSource = default)
         {
             this.BlobType = blobType;
             this.Name = name;

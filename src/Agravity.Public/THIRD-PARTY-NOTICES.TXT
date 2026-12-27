@@ -74,7 +74,7 @@ Licensed under MIT
 Available at https://licenses.nuget.org/MIT
 
 
-License notice for System.Text.Json (v10.0.8)
+License notice for System.Text.Json (v10.0.16)
 ------------------------------------
 
 https://github.com/dotnet/dotnet at 94ea82652cdd4e0f8046b5bd5becbd11461482ca
@@ -88,7 +88,7 @@ Licensed under MIT
 Available at https://licenses.nuget.org/MIT
 
 
-License notice for Microsoft.Bcl.AsyncInterfaces (v10.0.8)
+License notice for Microsoft.Bcl.AsyncInterfaces (v10.0.16)
 ------------------------------------
 
 https://github.com/dotnet/dotnet at 94ea82652cdd4e0f8046b5bd5becbd11461482ca
@@ -150,7 +150,7 @@ Licensed under MIT
 Available at https://licenses.nuget.org/MIT
 
 
-License notice for System.IO.Pipelines (v10.0.8)
+License notice for System.IO.Pipelines (v10.0.16)
 ------------------------------------
 
 https://github.com/dotnet/dotnet at 94ea82652cdd4e0f8046b5bd5becbd11461482ca
@@ -200,7 +200,7 @@ Licensed under MIT
 Available at https://licenses.nuget.org/MIT
 
 
-License notice for System.Text.Encodings.Web (v10.0.8)
+License notice for System.Text.Encodings.Web (v10.0.16)
 ------------------------------------
 
 https://github.com/dotnet/dotnet at 94ea82652cdd4e0f8046b5bd5becbd11461482ca

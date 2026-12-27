@@ -51,6 +51,7 @@ Name | Type | Description | Notes
 **Expires** | **DateTime?** |  | [optional] 
 **UploadedDate** | **DateTime?** |  | [optional] 
 **UploadedBy** | **string** |  | [optional] 
+**C2pa** | [**AssetBlobC2pa**](AssetBlobC2pa.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

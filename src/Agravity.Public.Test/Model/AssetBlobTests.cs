@@ -477,5 +477,14 @@ namespace Agravity.Public.Test.Model
         {
             // TODO unit test for the property 'UploadedBy'
         }
+
+        /// <summary>
+        /// Test the property 'C2pa'
+        /// </summary>
+        [Fact]
+        public void C2paTest()
+        {
+            // TODO unit test for the property 'C2pa'
+        }
     }
 }

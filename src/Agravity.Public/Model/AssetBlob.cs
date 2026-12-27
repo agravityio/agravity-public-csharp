@@ -168,7 +168,8 @@ namespace Agravity.Public.Model
         /// <param name="expires">expires.</param>
         /// <param name="uploadedDate">uploadedDate.</param>
         /// <param name="uploadedBy">uploadedBy.</param>
-        public AssetBlob(BlobTypeEnum? blobType = BlobTypeEnum.UNKNOWN, string name = default, string container = default, long? size = default, string extension = default, string contentType = default, string md5 = default, Dictionary<string, object> addData = default, int? width = default, int? height = default, int? maxwidthheight = default, double? quality = default, OrientationEnum? orientation = OrientationEnum.PORTRAIT, string colorspace = default, string profile = default, bool? transparency = default, string mode = default, string target = default, string filter = default, double? dpiX = default, double? dpiY = default, string perhash = default, string dominantcolor = default, int? depth = default, bool? animated = default, int? duration = default, string videocodec = default, int? videobitrate = default, double? fps = default, string colormode = default, string audiocodec = default, string audiosamplerate = default, string audiochanneloutput = default, int? audiobitrate = default, string author = default, string title = default, string language = default, int? wordcount = default, int? pages = default, string encodingName = default, string encodingCode = default, string url = default, string sizeReadable = default, bool? downloadable = default, DateTime? expires = default, DateTime? uploadedDate = default, string uploadedBy = default)
+        /// <param name="c2pa">c2pa.</param>
+        public AssetBlob(BlobTypeEnum? blobType = BlobTypeEnum.UNKNOWN, string name = default, string container = default, long? size = default, string extension = default, string contentType = default, string md5 = default, Dictionary<string, object> addData = default, int? width = default, int? height = default, int? maxwidthheight = default, double? quality = default, OrientationEnum? orientation = OrientationEnum.PORTRAIT, string colorspace = default, string profile = default, bool? transparency = default, string mode = default, string target = default, string filter = default, double? dpiX = default, double? dpiY = default, string perhash = default, string dominantcolor = default, int? depth = default, bool? animated = default, int? duration = default, string videocodec = default, int? videobitrate = default, double? fps = default, string colormode = default, string audiocodec = default, string audiosamplerate = default, string audiochanneloutput = default, int? audiobitrate = default, string author = default, string title = default, string language = default, int? wordcount = default, int? pages = default, string encodingName = default, string encodingCode = default, string url = default, string sizeReadable = default, bool? downloadable = default, DateTime? expires = default, DateTime? uploadedDate = default, string uploadedBy = default, AssetBlobC2pa c2pa = default)
         {
             this.BlobType = blobType;
             this.Name = name;
@@ -217,6 +218,7 @@ namespace Agravity.Public.Model
             this.Expires = expires;
             this.UploadedDate = uploadedDate;
             this.UploadedBy = uploadedBy;
+            this.C2pa = c2pa;
         }
 
         /// <summary>
@@ -490,6 +492,12 @@ namespace Agravity.Public.Model
         public string UploadedBy { get; set; }
 
         /// <summary>
+        /// Gets or Sets C2pa
+        /// </summary>
+        [DataMember(Name = "c2pa", EmitDefaultValue = true)]
+        public AssetBlobC2pa C2pa { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -544,6 +552,7 @@ namespace Agravity.Public.Model
             sb.Append("  Expires: ").Append(Expires).Append("\n");
             sb.Append("  UploadedDate: ").Append(UploadedDate).Append("\n");
             sb.Append("  UploadedBy: ").Append(UploadedBy).Append("\n");
+            sb.Append("  C2pa: ").Append(C2pa).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

@@ -12,6 +12,7 @@ docs/AllWebAppData.md
 docs/Asset.md
 docs/AssetAvailability.md
 docs/AssetBlob.md
+docs/AssetBlobC2pa.md
 docs/AssetBulkUpdate.md
 docs/AssetCheckout.md
 docs/AssetIconRule.md
@@ -148,6 +149,7 @@ src/Agravity.Public.Test/Model/AgravityUserTests.cs
 src/Agravity.Public.Test/Model/AgravityVersionTests.cs
 src/Agravity.Public.Test/Model/AllWebAppDataTests.cs
 src/Agravity.Public.Test/Model/AssetAvailabilityTests.cs
+src/Agravity.Public.Test/Model/AssetBlobC2paTests.cs
 src/Agravity.Public.Test/Model/AssetBlobTests.cs
 src/Agravity.Public.Test/Model/AssetBulkUpdateTests.cs
 src/Agravity.Public.Test/Model/AssetCheckoutTests.cs
@@ -277,6 +279,7 @@ src/Agravity.Public/Model/AllWebAppData.cs
 src/Agravity.Public/Model/Asset.cs
 src/Agravity.Public/Model/AssetAvailability.cs
 src/Agravity.Public/Model/AssetBlob.cs
+src/Agravity.Public/Model/AssetBlobC2pa.cs
 src/Agravity.Public/Model/AssetBulkUpdate.cs
 src/Agravity.Public/Model/AssetCheckout.cs
 src/Agravity.Public/Model/AssetIconRule.cs

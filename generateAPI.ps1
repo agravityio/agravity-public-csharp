@@ -212,6 +212,9 @@ if (!(Test-Path "openapi.json") -or (Get-Content "openapi.json" -Raw) -eq "") {
     exit
 }
 
+# the backend documents the default None, but a missing ai_content means unchanged: with the default every bulk update would reset the AI involvement
+(Get-Content "openapi.json" -Raw) -replace '(?s)("assetBulkUpdate":\s*\{.*?"ai_content":\s*\{[^{}]*?)"default":\s*"None",\s*', '$1' | Set-Content "openapi.json" -NoNewline
+
 # update @openapitools/openapi-generator-cli version
 #npm install @openapitools/openapi-generator-cli -g
 

@@ -66,7 +66,7 @@ namespace Agravity.Public.Api
         /// 
         /// </summary>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will removed if existing. Only custom values are removed on assets which have those items.</param>
+        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will removed if existing. Only custom values are removed on assets which have those items. &#39;ai_content&#39; is ignored.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>AgravityInfoResponse</returns>
         AgravityInfoResponse HttpAssetsBulkDeleteUpdate(AssetBulkUpdate assetBulkUpdate, int operationIndex = 0);
@@ -78,7 +78,7 @@ namespace Agravity.Public.Api
         /// 
         /// </remarks>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will removed if existing. Only custom values are removed on assets which have those items.</param>
+        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will removed if existing. Only custom values are removed on assets which have those items. &#39;ai_content&#39; is ignored.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of AgravityInfoResponse</returns>
         ApiResponse<AgravityInfoResponse> HttpAssetsBulkDeleteUpdateWithHttpInfo(AssetBulkUpdate assetBulkUpdate, int operationIndex = 0);
@@ -86,7 +86,7 @@ namespace Agravity.Public.Api
         /// 
         /// </summary>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will be distinctly added (no removal). Only custom values are added on assets which have those items.</param>
+        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will be distinctly added (no removal). Only custom values are added on assets which have those items. The optional &#39;ai_content&#39; (None, AiModified, AiGenerated) sets the involvement of generative AI of all assets manually; without it (or null) the AI involvement stays unchanged. It is only read from the top level, not from &#39;ref_asset&#39;. It is skipped for assets without original and for assets whose C2PA content credentials prove the involvement of generative AI; their other changes are still saved. To set only &#39;ai_content&#39;, send it with &#39;asset_ids&#39; and without &#39;ref_asset&#39;.</param>
         /// <param name="acceptLanguage">The requested language of the response. If not matching it falls back to default language. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>AgravityInfoResponse</returns>
@@ -99,7 +99,7 @@ namespace Agravity.Public.Api
         /// 
         /// </remarks>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will be distinctly added (no removal). Only custom values are added on assets which have those items.</param>
+        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will be distinctly added (no removal). Only custom values are added on assets which have those items. The optional &#39;ai_content&#39; (None, AiModified, AiGenerated) sets the involvement of generative AI of all assets manually; without it (or null) the AI involvement stays unchanged. It is only read from the top level, not from &#39;ref_asset&#39;. It is skipped for assets without original and for assets whose C2PA content credentials prove the involvement of generative AI; their other changes are still saved. To set only &#39;ai_content&#39;, send it with &#39;asset_ids&#39; and without &#39;ref_asset&#39;.</param>
         /// <param name="acceptLanguage">The requested language of the response. If not matching it falls back to default language. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of AgravityInfoResponse</returns>
@@ -108,7 +108,7 @@ namespace Agravity.Public.Api
         /// 
         /// </summary>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will replace existing. Only custom values are replaced on assets which have those items.</param>
+        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will replace existing. Only custom values are replaced on assets which have those items. The optional &#39;ai_content&#39; (None, AiModified, AiGenerated) sets the involvement of generative AI of all assets manually; without it (or null) the AI involvement stays unchanged. It is only read from the top level, not from &#39;ref_asset&#39;. It is skipped for assets without original and for assets whose C2PA content credentials prove the involvement of generative AI; their other changes are still saved. PUT also replaces the description and the additional properties, even if they are missing in &#39;ref_asset&#39;: use POST to set only &#39;ai_content&#39;.</param>
         /// <param name="acceptLanguage">The requested language of the response. If not matching it falls back to default language. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>AgravityInfoResponse</returns>
@@ -121,7 +121,7 @@ namespace Agravity.Public.Api
         /// 
         /// </remarks>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will replace existing. Only custom values are replaced on assets which have those items.</param>
+        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will replace existing. Only custom values are replaced on assets which have those items. The optional &#39;ai_content&#39; (None, AiModified, AiGenerated) sets the involvement of generative AI of all assets manually; without it (or null) the AI involvement stays unchanged. It is only read from the top level, not from &#39;ref_asset&#39;. It is skipped for assets without original and for assets whose C2PA content credentials prove the involvement of generative AI; their other changes are still saved. PUT also replaces the description and the additional properties, even if they are missing in &#39;ref_asset&#39;: use POST to set only &#39;ai_content&#39;.</param>
         /// <param name="acceptLanguage">The requested language of the response. If not matching it falls back to default language. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of AgravityInfoResponse</returns>
@@ -331,7 +331,7 @@ namespace Agravity.Public.Api
         /// 
         /// </remarks>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will removed if existing. Only custom values are removed on assets which have those items.</param>
+        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will removed if existing. Only custom values are removed on assets which have those items. &#39;ai_content&#39; is ignored.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AgravityInfoResponse</returns>
@@ -344,7 +344,7 @@ namespace Agravity.Public.Api
         /// 
         /// </remarks>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will removed if existing. Only custom values are removed on assets which have those items.</param>
+        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will removed if existing. Only custom values are removed on assets which have those items. &#39;ai_content&#39; is ignored.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AgravityInfoResponse)</returns>
@@ -356,7 +356,7 @@ namespace Agravity.Public.Api
         /// 
         /// </remarks>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will be distinctly added (no removal). Only custom values are added on assets which have those items.</param>
+        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will be distinctly added (no removal). Only custom values are added on assets which have those items. The optional &#39;ai_content&#39; (None, AiModified, AiGenerated) sets the involvement of generative AI of all assets manually; without it (or null) the AI involvement stays unchanged. It is only read from the top level, not from &#39;ref_asset&#39;. It is skipped for assets without original and for assets whose C2PA content credentials prove the involvement of generative AI; their other changes are still saved. To set only &#39;ai_content&#39;, send it with &#39;asset_ids&#39; and without &#39;ref_asset&#39;.</param>
         /// <param name="acceptLanguage">The requested language of the response. If not matching it falls back to default language. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -370,7 +370,7 @@ namespace Agravity.Public.Api
         /// 
         /// </remarks>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will be distinctly added (no removal). Only custom values are added on assets which have those items.</param>
+        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will be distinctly added (no removal). Only custom values are added on assets which have those items. The optional &#39;ai_content&#39; (None, AiModified, AiGenerated) sets the involvement of generative AI of all assets manually; without it (or null) the AI involvement stays unchanged. It is only read from the top level, not from &#39;ref_asset&#39;. It is skipped for assets without original and for assets whose C2PA content credentials prove the involvement of generative AI; their other changes are still saved. To set only &#39;ai_content&#39;, send it with &#39;asset_ids&#39; and without &#39;ref_asset&#39;.</param>
         /// <param name="acceptLanguage">The requested language of the response. If not matching it falls back to default language. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -383,7 +383,7 @@ namespace Agravity.Public.Api
         /// 
         /// </remarks>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will replace existing. Only custom values are replaced on assets which have those items.</param>
+        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will replace existing. Only custom values are replaced on assets which have those items. The optional &#39;ai_content&#39; (None, AiModified, AiGenerated) sets the involvement of generative AI of all assets manually; without it (or null) the AI involvement stays unchanged. It is only read from the top level, not from &#39;ref_asset&#39;. It is skipped for assets without original and for assets whose C2PA content credentials prove the involvement of generative AI; their other changes are still saved. PUT also replaces the description and the additional properties, even if they are missing in &#39;ref_asset&#39;: use POST to set only &#39;ai_content&#39;.</param>
         /// <param name="acceptLanguage">The requested language of the response. If not matching it falls back to default language. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -397,7 +397,7 @@ namespace Agravity.Public.Api
         /// 
         /// </remarks>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will replace existing. Only custom values are replaced on assets which have those items.</param>
+        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will replace existing. Only custom values are replaced on assets which have those items. The optional &#39;ai_content&#39; (None, AiModified, AiGenerated) sets the involvement of generative AI of all assets manually; without it (or null) the AI involvement stays unchanged. It is only read from the top level, not from &#39;ref_asset&#39;. It is skipped for assets without original and for assets whose C2PA content credentials prove the involvement of generative AI; their other changes are still saved. PUT also replaces the description and the additional properties, even if they are missing in &#39;ref_asset&#39;: use POST to set only &#39;ai_content&#39;.</param>
         /// <param name="acceptLanguage">The requested language of the response. If not matching it falls back to default language. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -915,7 +915,7 @@ namespace Agravity.Public.Api
         ///  
         /// </summary>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will removed if existing. Only custom values are removed on assets which have those items.</param>
+        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will removed if existing. Only custom values are removed on assets which have those items. &#39;ai_content&#39; is ignored.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>AgravityInfoResponse</returns>
         public AgravityInfoResponse HttpAssetsBulkDeleteUpdate(AssetBulkUpdate assetBulkUpdate, int operationIndex = 0)
@@ -928,7 +928,7 @@ namespace Agravity.Public.Api
         ///  
         /// </summary>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will removed if existing. Only custom values are removed on assets which have those items.</param>
+        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will removed if existing. Only custom values are removed on assets which have those items. &#39;ai_content&#39; is ignored.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of AgravityInfoResponse</returns>
         public Agravity.Public.Client.ApiResponse<AgravityInfoResponse> HttpAssetsBulkDeleteUpdateWithHttpInfo(AssetBulkUpdate assetBulkUpdate, int operationIndex = 0)
@@ -992,7 +992,7 @@ namespace Agravity.Public.Api
         ///  
         /// </summary>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will removed if existing. Only custom values are removed on assets which have those items.</param>
+        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will removed if existing. Only custom values are removed on assets which have those items. &#39;ai_content&#39; is ignored.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AgravityInfoResponse</returns>
@@ -1006,7 +1006,7 @@ namespace Agravity.Public.Api
         ///  
         /// </summary>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will removed if existing. Only custom values are removed on assets which have those items.</param>
+        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will removed if existing. Only custom values are removed on assets which have those items. &#39;ai_content&#39; is ignored.</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AgravityInfoResponse)</returns>
@@ -1072,7 +1072,7 @@ namespace Agravity.Public.Api
         ///  
         /// </summary>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will be distinctly added (no removal). Only custom values are added on assets which have those items.</param>
+        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will be distinctly added (no removal). Only custom values are added on assets which have those items. The optional &#39;ai_content&#39; (None, AiModified, AiGenerated) sets the involvement of generative AI of all assets manually; without it (or null) the AI involvement stays unchanged. It is only read from the top level, not from &#39;ref_asset&#39;. It is skipped for assets without original and for assets whose C2PA content credentials prove the involvement of generative AI; their other changes are still saved. To set only &#39;ai_content&#39;, send it with &#39;asset_ids&#39; and without &#39;ref_asset&#39;.</param>
         /// <param name="acceptLanguage">The requested language of the response. If not matching it falls back to default language. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>AgravityInfoResponse</returns>
@@ -1086,7 +1086,7 @@ namespace Agravity.Public.Api
         ///  
         /// </summary>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will be distinctly added (no removal). Only custom values are added on assets which have those items.</param>
+        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will be distinctly added (no removal). Only custom values are added on assets which have those items. The optional &#39;ai_content&#39; (None, AiModified, AiGenerated) sets the involvement of generative AI of all assets manually; without it (or null) the AI involvement stays unchanged. It is only read from the top level, not from &#39;ref_asset&#39;. It is skipped for assets without original and for assets whose C2PA content credentials prove the involvement of generative AI; their other changes are still saved. To set only &#39;ai_content&#39;, send it with &#39;asset_ids&#39; and without &#39;ref_asset&#39;.</param>
         /// <param name="acceptLanguage">The requested language of the response. If not matching it falls back to default language. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of AgravityInfoResponse</returns>
@@ -1155,7 +1155,7 @@ namespace Agravity.Public.Api
         ///  
         /// </summary>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will be distinctly added (no removal). Only custom values are added on assets which have those items.</param>
+        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will be distinctly added (no removal). Only custom values are added on assets which have those items. The optional &#39;ai_content&#39; (None, AiModified, AiGenerated) sets the involvement of generative AI of all assets manually; without it (or null) the AI involvement stays unchanged. It is only read from the top level, not from &#39;ref_asset&#39;. It is skipped for assets without original and for assets whose C2PA content credentials prove the involvement of generative AI; their other changes are still saved. To set only &#39;ai_content&#39;, send it with &#39;asset_ids&#39; and without &#39;ref_asset&#39;.</param>
         /// <param name="acceptLanguage">The requested language of the response. If not matching it falls back to default language. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -1170,7 +1170,7 @@ namespace Agravity.Public.Api
         ///  
         /// </summary>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will be distinctly added (no removal). Only custom values are added on assets which have those items.</param>
+        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will be distinctly added (no removal). Only custom values are added on assets which have those items. The optional &#39;ai_content&#39; (None, AiModified, AiGenerated) sets the involvement of generative AI of all assets manually; without it (or null) the AI involvement stays unchanged. It is only read from the top level, not from &#39;ref_asset&#39;. It is skipped for assets without original and for assets whose C2PA content credentials prove the involvement of generative AI; their other changes are still saved. To set only &#39;ai_content&#39;, send it with &#39;asset_ids&#39; and without &#39;ref_asset&#39;.</param>
         /// <param name="acceptLanguage">The requested language of the response. If not matching it falls back to default language. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -1241,7 +1241,7 @@ namespace Agravity.Public.Api
         ///  
         /// </summary>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will replace existing. Only custom values are replaced on assets which have those items.</param>
+        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will replace existing. Only custom values are replaced on assets which have those items. The optional &#39;ai_content&#39; (None, AiModified, AiGenerated) sets the involvement of generative AI of all assets manually; without it (or null) the AI involvement stays unchanged. It is only read from the top level, not from &#39;ref_asset&#39;. It is skipped for assets without original and for assets whose C2PA content credentials prove the involvement of generative AI; their other changes are still saved. PUT also replaces the description and the additional properties, even if they are missing in &#39;ref_asset&#39;: use POST to set only &#39;ai_content&#39;.</param>
         /// <param name="acceptLanguage">The requested language of the response. If not matching it falls back to default language. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>AgravityInfoResponse</returns>
@@ -1255,7 +1255,7 @@ namespace Agravity.Public.Api
         ///  
         /// </summary>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will replace existing. Only custom values are replaced on assets which have those items.</param>
+        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will replace existing. Only custom values are replaced on assets which have those items. The optional &#39;ai_content&#39; (None, AiModified, AiGenerated) sets the involvement of generative AI of all assets manually; without it (or null) the AI involvement stays unchanged. It is only read from the top level, not from &#39;ref_asset&#39;. It is skipped for assets without original and for assets whose C2PA content credentials prove the involvement of generative AI; their other changes are still saved. PUT also replaces the description and the additional properties, even if they are missing in &#39;ref_asset&#39;: use POST to set only &#39;ai_content&#39;.</param>
         /// <param name="acceptLanguage">The requested language of the response. If not matching it falls back to default language. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of AgravityInfoResponse</returns>
@@ -1324,7 +1324,7 @@ namespace Agravity.Public.Api
         ///  
         /// </summary>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will replace existing. Only custom values are replaced on assets which have those items.</param>
+        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will replace existing. Only custom values are replaced on assets which have those items. The optional &#39;ai_content&#39; (None, AiModified, AiGenerated) sets the involvement of generative AI of all assets manually; without it (or null) the AI involvement stays unchanged. It is only read from the top level, not from &#39;ref_asset&#39;. It is skipped for assets without original and for assets whose C2PA content credentials prove the involvement of generative AI; their other changes are still saved. PUT also replaces the description and the additional properties, even if they are missing in &#39;ref_asset&#39;: use POST to set only &#39;ai_content&#39;.</param>
         /// <param name="acceptLanguage">The requested language of the response. If not matching it falls back to default language. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -1339,7 +1339,7 @@ namespace Agravity.Public.Api
         ///  
         /// </summary>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will replace existing. Only custom values are replaced on assets which have those items.</param>
+        /// <param name="assetBulkUpdate">This endpoint updates multiple assets. The containing keywords (tags) will replace existing. Only custom values are replaced on assets which have those items. The optional &#39;ai_content&#39; (None, AiModified, AiGenerated) sets the involvement of generative AI of all assets manually; without it (or null) the AI involvement stays unchanged. It is only read from the top level, not from &#39;ref_asset&#39;. It is skipped for assets without original and for assets whose C2PA content credentials prove the involvement of generative AI; their other changes are still saved. PUT also replaces the description and the additional properties, even if they are missing in &#39;ref_asset&#39;: use POST to set only &#39;ai_content&#39;.</param>
         /// <param name="acceptLanguage">The requested language of the response. If not matching it falls back to default language. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>

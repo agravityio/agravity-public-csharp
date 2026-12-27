@@ -81,5 +81,14 @@ namespace Agravity.Public.Test.Model
         {
             // TODO unit test for the property 'AssetIds'
         }
+
+        /// <summary>
+        /// Test the property 'AiContent'
+        /// </summary>
+        [Fact]
+        public void AiContentTest()
+        {
+            // TODO unit test for the property 'AiContent'
+        }
     }
 }

@@ -1981,7 +1981,7 @@ paths:
               $ref: "#/components/schemas/assetBulkUpdate"
         description: This endpoint updates multiple assets. The containing keywords
           (tags) will removed if existing. Only custom values are removed on assets
-          which have those items.
+          which have those items. 'ai_content' is ignored.
         required: true
       responses:
         "200":
@@ -1990,15 +1990,21 @@ paths:
               schema:
                 $ref: "#/components/schemas/agravityInfoResponse"
           description: "Returns the info that remove update (delete) was successful.\
-            \ (Code: 35e4ad14-969e-4687-83ca-51c6828b5234)"
+            \ (Code: 35e4ad14-969e-4687-83ca-51c6828b5234)<br>'info_object' contains\
+            \ 'assetids' (IDs of the updated assets) and 'ai_content_skipped_assetids'\
+            \ (IDs of the assets whose 'ai_content' was not set, because they have\
+            \ no original or their C2PA content credentials prove the involvement\
+            \ of generative AI), also if nothing was updated. (Code: 05f1b658-bd52-4c4f-abd1-45be9e508efe)"
         "400":
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/agravityErrorResponse"
           description: "A parameter is null. (Code: 22edc392-b73c-4d89-9710-6aad5edb0c1a)<br>Object\
-            \ is not a valid AssetBulkUpdate object. (Code: 0112ebf9-45cd-4284-b728-2c809faa4e4b)<br>Object\
-            \ is empty and not a valid AssetBulkUpdate object. (Code: f81bee0b-6e4e-4b6e-8f5c-019e498ca845)<br>Not\
+            \ is not a valid AssetBulkUpdate object. (Code: 0112ebf9-45cd-4284-b728-2c809faa4e4b)<br>'ai_content'\
+            \ must be one of None, AiModified, AiGenerated. (Code: 0112ebf9-45cd-4284-b728-2c809faa4e4b)<br>Object\
+            \ is empty and not a valid AssetBulkUpdate object. (Code: f81bee0b-6e4e-4b6e-8f5c-019e498ca845)<br>PUT\
+            \ needs a 'ref_asset', because it replaces existing values. (Code: 3b0d6f1e-94c7-4a52-8e2b-c75f1a6d9038)<br>Not\
             \ sure what to update. asset_ids is not given. (Code: 93218cdf-4511-46a7-b336-46757d788d74)<br>Not\
             \ all asset_ids are valid. (Code: 07e041bd-236c-4e48-bfca-89f9f5d340af)<br>Could\
             \ not find all  asset_ids in database. (Code: aa4e7de0-db79-431a-b684-76d157820775)<br>Could\
@@ -2040,9 +2046,15 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/assetBulkUpdate"
-        description: This endpoint updates multiple assets. The containing keywords
-          (tags) will be distinctly added (no removal). Only custom values are added
-          on assets which have those items.
+        description: "This endpoint updates multiple assets. The containing keywords\
+          \ (tags) will be distinctly added (no removal). Only custom values are added\
+          \ on assets which have those items. The optional 'ai_content' (None, AiModified,\
+          \ AiGenerated) sets the involvement of generative AI of all assets manually;\
+          \ without it (or null) the AI involvement stays unchanged. It is only read\
+          \ from the top level, not from 'ref_asset'. It is skipped for assets without\
+          \ original and for assets whose C2PA content credentials prove the involvement\
+          \ of generative AI; their other changes are still saved. To set only 'ai_content',\
+          \ send it with 'asset_ids' and without 'ref_asset'."
         required: true
       responses:
         "200":
@@ -2051,15 +2063,21 @@ paths:
               schema:
                 $ref: "#/components/schemas/agravityInfoResponse"
           description: "Returns the info that the post update was successful. (Code:\
-            \ 9f12848f-573a-45bb-89ed-c44c44c1cc97)"
+            \ de2972b8-d3e3-42ff-8c2c-5bd9b088dfef)<br>'info_object' contains 'assetids'\
+            \ (IDs of the updated assets) and 'ai_content_skipped_assetids' (IDs of\
+            \ the assets whose 'ai_content' was not set, because they have no original\
+            \ or their C2PA content credentials prove the involvement of generative\
+            \ AI), also if nothing was updated. (Code: 05f1b658-bd52-4c4f-abd1-45be9e508efe)"
         "400":
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/agravityErrorResponse"
           description: "A parameter is null. (Code: 22edc392-b73c-4d89-9710-6aad5edb0c1a)<br>Object\
-            \ is not a valid AssetBulkUpdate object. (Code: 0112ebf9-45cd-4284-b728-2c809faa4e4b)<br>Object\
-            \ is empty and not a valid AssetBulkUpdate object. (Code: f81bee0b-6e4e-4b6e-8f5c-019e498ca845)<br>Not\
+            \ is not a valid AssetBulkUpdate object. (Code: 0112ebf9-45cd-4284-b728-2c809faa4e4b)<br>'ai_content'\
+            \ must be one of None, AiModified, AiGenerated. (Code: 0112ebf9-45cd-4284-b728-2c809faa4e4b)<br>Object\
+            \ is empty and not a valid AssetBulkUpdate object. (Code: f81bee0b-6e4e-4b6e-8f5c-019e498ca845)<br>PUT\
+            \ needs a 'ref_asset', because it replaces existing values. (Code: 3b0d6f1e-94c7-4a52-8e2b-c75f1a6d9038)<br>Not\
             \ sure what to update. asset_ids is not given. (Code: 93218cdf-4511-46a7-b336-46757d788d74)<br>Not\
             \ all asset_ids are valid. (Code: 07e041bd-236c-4e48-bfca-89f9f5d340af)<br>Could\
             \ not find all  asset_ids in database. (Code: aa4e7de0-db79-431a-b684-76d157820775)<br>Could\
@@ -2101,9 +2119,16 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/assetBulkUpdate"
-        description: This endpoint updates multiple assets. The containing keywords
-          (tags) will replace existing. Only custom values are replaced on assets
-          which have those items.
+        description: "This endpoint updates multiple assets. The containing keywords\
+          \ (tags) will replace existing. Only custom values are replaced on assets\
+          \ which have those items. The optional 'ai_content' (None, AiModified, AiGenerated)\
+          \ sets the involvement of generative AI of all assets manually; without\
+          \ it (or null) the AI involvement stays unchanged. It is only read from\
+          \ the top level, not from 'ref_asset'. It is skipped for assets without\
+          \ original and for assets whose C2PA content credentials prove the involvement\
+          \ of generative AI; their other changes are still saved. PUT also replaces\
+          \ the description and the additional properties, even if they are missing\
+          \ in 'ref_asset': use POST to set only 'ai_content'."
         required: true
       responses:
         "200":
@@ -2111,16 +2136,22 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/agravityInfoResponse"
-          description: "Returns the info that the post update was successful. (Code:\
-            \ de2972b8-d3e3-42ff-8c2c-5bd9b088dfef)"
+          description: "Returns the info that the put update was successful. (Code:\
+            \ 9f12848f-573a-45bb-89ed-c44c44c1cc97)<br>'info_object' contains 'assetids'\
+            \ (IDs of the updated assets) and 'ai_content_skipped_assetids' (IDs of\
+            \ the assets whose 'ai_content' was not set, because they have no original\
+            \ or their C2PA content credentials prove the involvement of generative\
+            \ AI), also if nothing was updated. (Code: 05f1b658-bd52-4c4f-abd1-45be9e508efe)"
         "400":
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/agravityErrorResponse"
           description: "A parameter is null. (Code: 22edc392-b73c-4d89-9710-6aad5edb0c1a)<br>Object\
-            \ is not a valid AssetBulkUpdate object. (Code: 0112ebf9-45cd-4284-b728-2c809faa4e4b)<br>Object\
-            \ is empty and not a valid AssetBulkUpdate object. (Code: f81bee0b-6e4e-4b6e-8f5c-019e498ca845)<br>Not\
+            \ is not a valid AssetBulkUpdate object. (Code: 0112ebf9-45cd-4284-b728-2c809faa4e4b)<br>'ai_content'\
+            \ must be one of None, AiModified, AiGenerated. (Code: 0112ebf9-45cd-4284-b728-2c809faa4e4b)<br>Object\
+            \ is empty and not a valid AssetBulkUpdate object. (Code: f81bee0b-6e4e-4b6e-8f5c-019e498ca845)<br>PUT\
+            \ needs a 'ref_asset', because it replaces existing values. (Code: 3b0d6f1e-94c7-4a52-8e2b-c75f1a6d9038)<br>Not\
             \ sure what to update. asset_ids is not given. (Code: 93218cdf-4511-46a7-b336-46757d788d74)<br>Not\
             \ all asset_ids are valid. (Code: 07e041bd-236c-4e48-bfca-89f9f5d340af)<br>Could\
             \ not find all  asset_ids in database. (Code: aa4e7de0-db79-431a-b684-76d157820775)<br>Could\
@@ -7288,6 +7319,13 @@ components:
             type: string
           nullable: true
           type: array
+        ai_content:
+          enum:
+          - None
+          - AiModified
+          - AiGenerated
+          nullable: true
+          type: string
       type: object
     assetCheckout:
       example:

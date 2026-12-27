@@ -33,16 +33,49 @@ namespace Agravity.Public.Model
     public partial class AssetBulkUpdate : IValidatableObject
     {
         /// <summary>
+        /// Defines AiContent
+        /// </summary>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum AiContentEnum
+        {
+            /// <summary>
+            /// Enum None for value: None
+            /// </summary>
+            [EnumMember(Value = "None")]
+            None = 1,
+
+            /// <summary>
+            /// Enum AiModified for value: AiModified
+            /// </summary>
+            [EnumMember(Value = "AiModified")]
+            AiModified = 2,
+
+            /// <summary>
+            /// Enum AiGenerated for value: AiGenerated
+            /// </summary>
+            [EnumMember(Value = "AiGenerated")]
+            AiGenerated = 3
+        }
+
+
+        /// <summary>
+        /// Gets or Sets AiContent
+        /// </summary>
+        [DataMember(Name = "ai_content", EmitDefaultValue = true)]
+        public AiContentEnum? AiContent { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="AssetBulkUpdate" /> class.
         /// </summary>
         /// <param name="collectionId">collectionId.</param>
         /// <param name="refAsset">refAsset.</param>
         /// <param name="assetIds">assetIds.</param>
-        public AssetBulkUpdate(string collectionId = default, Asset refAsset = default, List<string> assetIds = default)
+        /// <param name="aiContent">aiContent.</param>
+        public AssetBulkUpdate(string collectionId = default, Asset refAsset = default, List<string> assetIds = default, AiContentEnum? aiContent = default)
         {
             this.CollectionId = collectionId;
             this.RefAsset = refAsset;
             this.AssetIds = assetIds;
+            this.AiContent = aiContent;
         }
 
         /// <summary>
@@ -74,6 +107,7 @@ namespace Agravity.Public.Model
             sb.Append("  CollectionId: ").Append(CollectionId).Append("\n");
             sb.Append("  RefAsset: ").Append(RefAsset).Append("\n");
             sb.Append("  AssetIds: ").Append(AssetIds).Append("\n");
+            sb.Append("  AiContent: ").Append(AiContent).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

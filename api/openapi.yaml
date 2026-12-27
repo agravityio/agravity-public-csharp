@@ -4162,9 +4162,9 @@ paths:
               schema:
                 $ref: "#/components/schemas/agravityErrorResponse"
           description: "Argument is null. (Code: 7e0e127f-d12d-441d-8405-25d91f2b32d6)<br>Argument\
-            \ exception: {message} (Code: 35c2fd8d-30ca-4c72-80fd-de91973b9c99)<br>Request\
-            \ failed:  {message} (Code: fb5e9c1b-1206-4488-9240-3cc949c23646)<br>General\
-            \ error:  {message} ({typeOfException}) (Code: e0289b2f-7a44-4cc6-a552-f025e5cdad3e)"
+            \ is not valid. (Code: 35c2fd8d-30ca-4c72-80fd-de91973b9c99)<br>Request\
+            \ to the search service failed. (Code: fb5e9c1b-1206-4488-9240-3cc949c23646)<br>General\
+            \ error. (Code: e0289b2f-7a44-4cc6-a552-f025e5cdad3e)"
         "200":
           content:
             application/json:
@@ -4207,9 +4207,9 @@ paths:
               schema:
                 $ref: "#/components/schemas/agravityErrorResponse"
           description: "Argument is null. (Code: 5e87014c-7ac4-4487-b91d-ce03438d5d45)<br>Argument\
-            \ exception: {message} (Code: 1f7fb1e7-dbf4-41a8-b89c-9829067a1ca6)<br>Request\
-            \ failed:  {message} (Code: b66c90a6-482e-40ee-b77d-06e001803ae0)<br>General\
-            \ error:  {message} ({typeOfException}) (Code: 4ff25dc7-47dd-4bec-bcce-6ecdb11b01c8)"
+            \ is not valid. (Code: 1f7fb1e7-dbf4-41a8-b89c-9829067a1ca6)<br>Request\
+            \ to the search service failed. (Code: b66c90a6-482e-40ee-b77d-06e001803ae0)<br>General\
+            \ error. (Code: 4ff25dc7-47dd-4bec-bcce-6ecdb11b01c8)"
         "401":
           description: Unauthorized. API Key not provided.
       security:
@@ -4244,9 +4244,9 @@ paths:
               schema:
                 $ref: "#/components/schemas/agravityErrorResponse"
           description: "Argument is null. (Code: e12181d0-371e-47c4-88cc-1d2453a7d9a6)<br>Argument\
-            \ exception: {message} (Code: e109ada5-d770-43f3-a6e0-7d869b0bb8e1)<br>Request\
-            \ failed:  {message} (Code: 2da00496-7e74-4c11-8bd0-1e92cbc8875a)<br>General\
-            \ error:  {message} ({typeOfException}) (Code: 8c14ca12-da21-4a87-9bcd-9958407f102d)"
+            \ is not valid. (Code: e109ada5-d770-43f3-a6e0-7d869b0bb8e1)<br>Request\
+            \ to the search service failed. (Code: 2da00496-7e74-4c11-8bd0-1e92cbc8875a)<br>General\
+            \ error. (Code: 8c14ca12-da21-4a87-9bcd-9958407f102d)"
         "401":
           description: Unauthorized. API Key not provided.
       security:

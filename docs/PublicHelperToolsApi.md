@@ -204,7 +204,7 @@ catch (ApiException e)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | A string list of all filterable items. |  -  |
-| **400** | Argument is null. (Code: e12181d0-371e-47c4-88cc-1d2453a7d9a6)&lt;br&gt;Argument exception: {message} (Code: e109ada5-d770-43f3-a6e0-7d869b0bb8e1)&lt;br&gt;Request failed:  {message} (Code: 2da00496-7e74-4c11-8bd0-1e92cbc8875a)&lt;br&gt;General error:  {message} ({typeOfException}) (Code: 8c14ca12-da21-4a87-9bcd-9958407f102d) |  -  |
+| **400** | Argument is null. (Code: e12181d0-371e-47c4-88cc-1d2453a7d9a6)&lt;br&gt;Argument is not valid. (Code: e109ada5-d770-43f3-a6e0-7d869b0bb8e1)&lt;br&gt;Request to the search service failed. (Code: 2da00496-7e74-4c11-8bd0-1e92cbc8875a)&lt;br&gt;General error. (Code: 8c14ca12-da21-4a87-9bcd-9958407f102d) |  -  |
 | **401** | Unauthorized. API Key not provided. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -299,7 +299,7 @@ catch (ApiException e)
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **400** | Argument is null. (Code: 7e0e127f-d12d-441d-8405-25d91f2b32d6)&lt;br&gt;Argument exception: {message} (Code: 35c2fd8d-30ca-4c72-80fd-de91973b9c99)&lt;br&gt;Request failed:  {message} (Code: fb5e9c1b-1206-4488-9240-3cc949c23646)&lt;br&gt;General error:  {message} ({typeOfException}) (Code: e0289b2f-7a44-4cc6-a552-f025e5cdad3e) |  -  |
+| **400** | Argument is null. (Code: 7e0e127f-d12d-441d-8405-25d91f2b32d6)&lt;br&gt;Argument is not valid. (Code: 35c2fd8d-30ca-4c72-80fd-de91973b9c99)&lt;br&gt;Request to the search service failed. (Code: fb5e9c1b-1206-4488-9240-3cc949c23646)&lt;br&gt;General error. (Code: e0289b2f-7a44-4cc6-a552-f025e5cdad3e) |  -  |
 | **200** | A string list of all searchable items. |  -  |
 | **401** | Unauthorized. API Key not provided. |  -  |
 
@@ -396,7 +396,7 @@ catch (ApiException e)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | A list of all searchable items. |  -  |
-| **400** | Argument is null. (Code: 5e87014c-7ac4-4487-b91d-ce03438d5d45)&lt;br&gt;Argument exception: {message} (Code: 1f7fb1e7-dbf4-41a8-b89c-9829067a1ca6)&lt;br&gt;Request failed:  {message} (Code: b66c90a6-482e-40ee-b77d-06e001803ae0)&lt;br&gt;General error:  {message} ({typeOfException}) (Code: 4ff25dc7-47dd-4bec-bcce-6ecdb11b01c8) |  -  |
+| **400** | Argument is null. (Code: 5e87014c-7ac4-4487-b91d-ce03438d5d45)&lt;br&gt;Argument is not valid. (Code: 1f7fb1e7-dbf4-41a8-b89c-9829067a1ca6)&lt;br&gt;Request to the search service failed. (Code: b66c90a6-482e-40ee-b77d-06e001803ae0)&lt;br&gt;General error. (Code: 4ff25dc7-47dd-4bec-bcce-6ecdb11b01c8) |  -  |
 | **401** | Unauthorized. API Key not provided. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

@@ -192,16 +192,12 @@ if ($lockedGeneratedFiles.Count -gt 0) {
     exit 1
 }
 
-# delete folder .\src without error output
-Remove-Item -Path .\src -Recurse -Force -ErrorAction SilentlyContinue
-Remove-Item -Path .\docs -Recurse -Force -ErrorAction SilentlyContinue
+# before anything is deleted: a failed download must not leave the repository without src
 Remove-Item -Path .\openapi.json -Force -ErrorAction SilentlyContinue
-Remove-Item -Path ".\out\Agravity.Public.$apiVersion.nupkg" -Force -ErrorAction SilentlyContinue
-
 Write-Host "Calling public API"
 
 # download file with Authentication header (Bearer token)
-Invoke-WebRequest -Uri "http://localhost:7072/api/openapi/v3.json" -Headers @{"x-functions-key" = $env:AGRAVITY_OPEN_API_KEY} -OutFile "openapi.json"
+Invoke-WebRequest -Uri "http://localhost:7072/api/openapi/v3.json" -Headers @{"x-functions-key" = $env:AGRAVITY_OPEN_API_KEY} -OutFile "openapi.json" -ErrorAction SilentlyContinue
 
 # check if openapi.json exists and is not empty; if not: exit
 if (!(Test-Path "openapi.json") -or (Get-Content "openapi.json" -Raw) -eq "") {
@@ -209,6 +205,11 @@ if (!(Test-Path "openapi.json") -or (Get-Content "openapi.json" -Raw) -eq "") {
     Wait-Key
     exit 1
 }
+
+# delete folder .\src without error output
+Remove-Item -Path .\src -Recurse -Force -ErrorAction SilentlyContinue
+Remove-Item -Path .\docs -Recurse -Force -ErrorAction SilentlyContinue
+Remove-Item -Path ".\out\Agravity.Public.$apiVersion.nupkg" -Force -ErrorAction SilentlyContinue
 
 # the backend documents the default None, but a missing ai_content means unchanged: with the default every bulk update would reset the AI involvement
 (Get-Content "openapi.json" -Raw) -replace '(?s)("assetBulkUpdate":\s*\{.*?"ai_content":\s*\{[^{}]*?)"default":\s*"None",\s*', '$1' | Set-Content "openapi.json" -NoNewline
@@ -223,12 +224,19 @@ $params="packageName=Agravity.Public,library=restsharp,targetFramework=net8.0;ne
 # Write-Host("Executing: openapi-generator generate -i https://api.agravity.com/v2/swagger.json -g csharp-netcore -o src -p "+$params);
 #npx @openapitools/openapi-generator-cli generate -i openapi.json -g csharp-netcore -o . --additional-properties=$params
 java -jar $env:OPENAPI_GENERATOR generate -i openapi.json -g csharp -o . --additional-properties=$params
+# never go on without src: the replacements below would run on the whole repository
+if ($LASTEXITCODE -ne 0 -or !(Test-Path .\src)) {
+    Write-Host "OpenAPI Generator failed (see above). Undo the deleted folders with: git restore src docs"
+    Remove-Item -Path .\openapi.json -Force -ErrorAction SilentlyContinue
+    Wait-Key
+    exit 1
+}
 
 # delete openapi.json
 Remove-Item -Path .\openapi.json -Force
 
 #change directory to src
-Set-Location .\src
+Set-Location .\src -ErrorAction Stop
 $generatedSourceFiles = Get-ChildItem -Recurse -File | Where-Object {
     $_.FullName -notmatch '\\(bin|obj)\\'
 }

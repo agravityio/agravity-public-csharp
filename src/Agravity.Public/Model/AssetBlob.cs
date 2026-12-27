@@ -119,6 +119,62 @@ namespace Agravity.Public.Model
         [DataMember(Name = "orientation", EmitDefaultValue = true)]
         public OrientationEnum? Orientation { get; set; }
         /// <summary>
+        /// Defines AiContent
+        /// </summary>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum AiContentEnum
+        {
+            /// <summary>
+            /// Enum None for value: None
+            /// </summary>
+            [EnumMember(Value = "None")]
+            None = 1,
+
+            /// <summary>
+            /// Enum AiModified for value: AiModified
+            /// </summary>
+            [EnumMember(Value = "AiModified")]
+            AiModified = 2,
+
+            /// <summary>
+            /// Enum AiGenerated for value: AiGenerated
+            /// </summary>
+            [EnumMember(Value = "AiGenerated")]
+            AiGenerated = 3
+        }
+
+
+        /// <summary>
+        /// Gets or Sets AiContent
+        /// </summary>
+        [DataMember(Name = "ai_content", EmitDefaultValue = true)]
+        public AiContentEnum? AiContent { get; set; }
+        /// <summary>
+        /// Defines AiContentSource
+        /// </summary>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum AiContentSourceEnum
+        {
+            /// <summary>
+            /// Enum C2pa for value: C2pa
+            /// </summary>
+            [EnumMember(Value = "C2pa")]
+            C2pa = 1,
+
+            /// <summary>
+            /// Enum Manual for value: Manual
+            /// </summary>
+            [EnumMember(Value = "Manual")]
+            Manual = 2
+        }
+
+
+        /// <summary>
+        /// Gets or Sets AiContentSource
+        /// </summary>
+        [DataMember(Name = "ai_content_source", EmitDefaultValue = true)]
+        public AiContentSourceEnum? AiContentSource { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="AssetBlob" /> class.
         /// </summary>
         /// <param name="blobType">blobType (default to BlobTypeEnum.UNKNOWN).</param>
@@ -169,7 +225,9 @@ namespace Agravity.Public.Model
         /// <param name="uploadedDate">uploadedDate.</param>
         /// <param name="uploadedBy">uploadedBy.</param>
         /// <param name="c2pa">c2pa.</param>
-        public AssetBlob(BlobTypeEnum? blobType = BlobTypeEnum.UNKNOWN, string name = default, string container = default, long? size = default, string extension = default, string contentType = default, string md5 = default, Dictionary<string, object> addData = default, int? width = default, int? height = default, int? maxwidthheight = default, double? quality = default, OrientationEnum? orientation = OrientationEnum.PORTRAIT, string colorspace = default, string profile = default, bool? transparency = default, string mode = default, string target = default, string filter = default, double? dpiX = default, double? dpiY = default, string perhash = default, string dominantcolor = default, int? depth = default, bool? animated = default, int? duration = default, string videocodec = default, int? videobitrate = default, double? fps = default, string colormode = default, string audiocodec = default, string audiosamplerate = default, string audiochanneloutput = default, int? audiobitrate = default, string author = default, string title = default, string language = default, int? wordcount = default, int? pages = default, string encodingName = default, string encodingCode = default, string url = default, string sizeReadable = default, bool? downloadable = default, DateTime? expires = default, DateTime? uploadedDate = default, string uploadedBy = default, AssetBlobC2pa c2pa = default)
+        /// <param name="aiContent">aiContent (default to AiContentEnum.None).</param>
+        /// <param name="aiContentSource">aiContentSource (default to AiContentSourceEnum.C2pa).</param>
+        public AssetBlob(BlobTypeEnum? blobType = BlobTypeEnum.UNKNOWN, string name = default, string container = default, long? size = default, string extension = default, string contentType = default, string md5 = default, Dictionary<string, object> addData = default, int? width = default, int? height = default, int? maxwidthheight = default, double? quality = default, OrientationEnum? orientation = OrientationEnum.PORTRAIT, string colorspace = default, string profile = default, bool? transparency = default, string mode = default, string target = default, string filter = default, double? dpiX = default, double? dpiY = default, string perhash = default, string dominantcolor = default, int? depth = default, bool? animated = default, int? duration = default, string videocodec = default, int? videobitrate = default, double? fps = default, string colormode = default, string audiocodec = default, string audiosamplerate = default, string audiochanneloutput = default, int? audiobitrate = default, string author = default, string title = default, string language = default, int? wordcount = default, int? pages = default, string encodingName = default, string encodingCode = default, string url = default, string sizeReadable = default, bool? downloadable = default, DateTime? expires = default, DateTime? uploadedDate = default, string uploadedBy = default, AssetBlobC2pa c2pa = default, AiContentEnum? aiContent = AiContentEnum.None, AiContentSourceEnum? aiContentSource = AiContentSourceEnum.C2pa)
         {
             this.BlobType = blobType;
             this.Name = name;
@@ -219,6 +277,8 @@ namespace Agravity.Public.Model
             this.UploadedDate = uploadedDate;
             this.UploadedBy = uploadedBy;
             this.C2pa = c2pa;
+            this.AiContent = aiContent;
+            this.AiContentSource = aiContentSource;
         }
 
         /// <summary>
@@ -553,6 +613,8 @@ namespace Agravity.Public.Model
             sb.Append("  UploadedDate: ").Append(UploadedDate).Append("\n");
             sb.Append("  UploadedBy: ").Append(UploadedBy).Append("\n");
             sb.Append("  C2pa: ").Append(C2pa).Append("\n");
+            sb.Append("  AiContent: ").Append(AiContent).Append("\n");
+            sb.Append("  AiContentSource: ").Append(AiContentSource).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

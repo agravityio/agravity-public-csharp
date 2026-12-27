@@ -6004,6 +6004,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
           blobs:
           - blob_type: UNKNOWN
             name: name
@@ -6059,6 +6061,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
           - blob_type: UNKNOWN
             name: name
             container: container
@@ -6113,6 +6117,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
           collections:
           - collections
           - collections
@@ -6266,6 +6272,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
           blobs:
           - blob_type: UNKNOWN
             name: name
@@ -6321,6 +6329,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
           - blob_type: UNKNOWN
             name: name
             container: container
@@ -6375,6 +6385,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
           collections:
           - collections
           - collections
@@ -6585,6 +6597,8 @@ components:
             claim_generator: claim_generator
             checked_at: 2000-01-23T04:56:07.000+00:00
             library_version: library_version
+          ai_content: None
+          ai_content_source: C2pa
         blobs:
         - blob_type: UNKNOWN
           name: name
@@ -6640,6 +6654,8 @@ components:
             claim_generator: claim_generator
             checked_at: 2000-01-23T04:56:07.000+00:00
             library_version: library_version
+          ai_content: None
+          ai_content_source: C2pa
         - blob_type: UNKNOWN
           name: name
           container: container
@@ -6694,6 +6710,8 @@ components:
             claim_generator: claim_generator
             checked_at: 2000-01-23T04:56:07.000+00:00
             library_version: library_version
+          ai_content: None
+          ai_content_source: C2pa
         collections:
         - collections
         - collections
@@ -6977,6 +6995,8 @@ components:
           claim_generator: claim_generator
           checked_at: 2000-01-23T04:56:07.000+00:00
           library_version: library_version
+        ai_content: None
+        ai_content_source: C2pa
       properties:
         blob_type:
           default: UNKNOWN
@@ -7152,6 +7172,21 @@ components:
           type: string
         c2pa:
           $ref: "#/components/schemas/assetBlobC2pa"
+        ai_content:
+          default: None
+          enum:
+          - None
+          - AiModified
+          - AiGenerated
+          nullable: true
+          type: string
+        ai_content_source:
+          default: C2pa
+          enum:
+          - C2pa
+          - Manual
+          nullable: true
+          type: string
       type: object
     assetBlobC2pa:
       example:
@@ -7401,6 +7436,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
           blobs:
           - blob_type: UNKNOWN
             name: name
@@ -7456,6 +7493,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
           - blob_type: UNKNOWN
             name: name
             container: container
@@ -7510,6 +7549,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
           collections:
           - collections
           - collections
@@ -7663,6 +7704,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
           blobs:
           - blob_type: UNKNOWN
             name: name
@@ -7718,6 +7761,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
           - blob_type: UNKNOWN
             name: name
             container: container
@@ -7772,6 +7817,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
           collections:
           - collections
           - collections
@@ -8936,6 +8983,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
           blobs:
           - blob_type: UNKNOWN
             name: name
@@ -8991,6 +9040,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
           - blob_type: UNKNOWN
             name: name
             container: container
@@ -9045,6 +9096,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
           collections:
           - collections
           - collections
@@ -9198,6 +9251,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
           blobs:
           - blob_type: UNKNOWN
             name: name
@@ -9253,6 +9308,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
           - blob_type: UNKNOWN
             name: name
             container: container
@@ -9307,6 +9364,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
           collections:
           - collections
           - collections
@@ -10277,6 +10336,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
           blobs:
           - blob_type: UNKNOWN
             name: name
@@ -10332,6 +10393,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
           - blob_type: UNKNOWN
             name: name
             container: container
@@ -10386,6 +10449,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
           collections:
           - collections
           - collections
@@ -10539,6 +10604,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
           blobs:
           - blob_type: UNKNOWN
             name: name
@@ -10594,6 +10661,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
           - blob_type: UNKNOWN
             name: name
             container: container
@@ -10648,6 +10717,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
           collections:
           - collections
           - collections
@@ -11875,6 +11946,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
           blobs:
           - blob_type: UNKNOWN
             name: name
@@ -11930,6 +12003,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
           - blob_type: UNKNOWN
             name: name
             container: container
@@ -11984,6 +12059,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
         - id: id
           name: name
           description: description
@@ -12045,6 +12122,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
           blobs:
           - blob_type: UNKNOWN
             name: name
@@ -12100,6 +12179,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
           - blob_type: UNKNOWN
             name: name
             container: container
@@ -12154,6 +12235,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
         page_size: 0
         size: 6
         continuation_token: continuation_token
@@ -12709,6 +12792,8 @@ components:
                 claim_generator: claim_generator
                 checked_at: 2000-01-23T04:56:07.000+00:00
                 library_version: library_version
+              ai_content: None
+              ai_content_source: C2pa
             blobs:
             - blob_type: UNKNOWN
               name: name
@@ -12764,6 +12849,8 @@ components:
                 claim_generator: claim_generator
                 checked_at: 2000-01-23T04:56:07.000+00:00
                 library_version: library_version
+              ai_content: None
+              ai_content_source: C2pa
             - blob_type: UNKNOWN
               name: name
               container: container
@@ -12818,6 +12905,8 @@ components:
                 claim_generator: claim_generator
                 checked_at: 2000-01-23T04:56:07.000+00:00
                 library_version: library_version
+              ai_content: None
+              ai_content_source: C2pa
             collections:
             - collections
             - collections
@@ -12971,6 +13060,8 @@ components:
                 claim_generator: claim_generator
                 checked_at: 2000-01-23T04:56:07.000+00:00
                 library_version: library_version
+              ai_content: None
+              ai_content_source: C2pa
             blobs:
             - blob_type: UNKNOWN
               name: name
@@ -13026,6 +13117,8 @@ components:
                 claim_generator: claim_generator
                 checked_at: 2000-01-23T04:56:07.000+00:00
                 library_version: library_version
+              ai_content: None
+              ai_content_source: C2pa
             - blob_type: UNKNOWN
               name: name
               container: container
@@ -13080,6 +13173,8 @@ components:
                 claim_generator: claim_generator
                 checked_at: 2000-01-23T04:56:07.000+00:00
                 library_version: library_version
+              ai_content: None
+              ai_content_source: C2pa
             collections:
             - collections
             - collections
@@ -13703,6 +13798,8 @@ components:
             claim_generator: claim_generator
             checked_at: 2000-01-23T04:56:07.000+00:00
             library_version: library_version
+          ai_content: None
+          ai_content_source: C2pa
         blobs:
         - blob_type: UNKNOWN
           name: name
@@ -13758,6 +13855,8 @@ components:
             claim_generator: claim_generator
             checked_at: 2000-01-23T04:56:07.000+00:00
             library_version: library_version
+          ai_content: None
+          ai_content_source: C2pa
         - blob_type: UNKNOWN
           name: name
           container: container
@@ -13812,6 +13911,8 @@ components:
             claim_generator: claim_generator
             checked_at: 2000-01-23T04:56:07.000+00:00
             library_version: library_version
+          ai_content: None
+          ai_content_source: C2pa
       properties:
         id:
           nullable: true
@@ -13905,6 +14006,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
           blobs:
           - blob_type: UNKNOWN
             name: name
@@ -13960,6 +14063,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
           - blob_type: UNKNOWN
             name: name
             container: container
@@ -14014,6 +14119,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
         - id: id
           name: name
           description: description
@@ -14075,6 +14182,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
           blobs:
           - blob_type: UNKNOWN
             name: name
@@ -14130,6 +14239,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
           - blob_type: UNKNOWN
             name: name
             container: container
@@ -14184,6 +14295,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
         page_size: 0
         size: 6
         continuation_token: continuation_token
@@ -14426,6 +14539,8 @@ components:
             claim_generator: claim_generator
             checked_at: 2000-01-23T04:56:07.000+00:00
             library_version: library_version
+          ai_content: None
+          ai_content_source: C2pa
         blob_uploaded: 2000-01-23T04:56:07.000+00:00
         mime_type: mime_type
         translations:
@@ -14529,6 +14644,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
           blob_uploaded: 2000-01-23T04:56:07.000+00:00
           mime_type: mime_type
           translations:
@@ -14593,6 +14710,8 @@ components:
               claim_generator: claim_generator
               checked_at: 2000-01-23T04:56:07.000+00:00
               library_version: library_version
+            ai_content: None
+            ai_content_source: C2pa
           blob_uploaded: 2000-01-23T04:56:07.000+00:00
           mime_type: mime_type
           translations:

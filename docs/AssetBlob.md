@@ -52,6 +52,8 @@ Name | Type | Description | Notes
 **UploadedDate** | **DateTime?** |  | [optional] 
 **UploadedBy** | **string** |  | [optional] 
 **C2pa** | [**AssetBlobC2pa**](AssetBlobC2pa.md) |  | [optional] 
+**AiContent** | **string** |  | [optional] [default to AiContentEnum.None]
+**AiContentSource** | **string** |  | [optional] [default to AiContentSourceEnum.C2pa]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

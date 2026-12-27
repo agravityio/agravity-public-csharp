@@ -486,5 +486,23 @@ namespace Agravity.Public.Test.Model
         {
             // TODO unit test for the property 'C2pa'
         }
+
+        /// <summary>
+        /// Test the property 'AiContent'
+        /// </summary>
+        [Fact]
+        public void AiContentTest()
+        {
+            // TODO unit test for the property 'AiContent'
+        }
+
+        /// <summary>
+        /// Test the property 'AiContentSource'
+        /// </summary>
+        [Fact]
+        public void AiContentSourceTest()
+        {
+            // TODO unit test for the property 'AiContentSource'
+        }
     }
 }

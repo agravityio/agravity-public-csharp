@@ -203,6 +203,7 @@ catch (ApiException e)
 | **200** | Returns SAS-Token for write access for the requested container. |  -  |
 | **401** | Unauthorized. API Key not provided. |  -  |
 | **400** | A parameter is null. (Code: 0554451e-dcc9-4bef-a221-029bc3d77120)&lt;br&gt;Could not generate token for {containerName}. (Code: 3f19d7be-9d70-4268-93e6-de387daadd54)&lt;br&gt;No allowed to access containing {containerName}! (Code: fe2097fd-0370-4e30-8260-4a1d7f0e83e0) |  -  |
+| **403** | The API key is valid but has no editor role. |  -  |
 | **404** | The requested item could not be found. |  -  |
 | **500** | Internal server error. Please contact administrator. |  -  |
 

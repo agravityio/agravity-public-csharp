@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **Skip** | **int?** |  | [optional] 
 **Collectiontypeid** | **string** |  | [optional] 
 **Collectionid** | **string** |  | [optional] 
+**Workspaceid** | **string** |  | [optional] 
 **Filter** | **string** |  | [optional] 
 **Orderby** | **string** |  | [optional] 
 **Mode** | **string** |  | [optional] 

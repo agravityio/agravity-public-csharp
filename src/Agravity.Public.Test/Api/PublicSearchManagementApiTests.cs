@@ -66,12 +66,13 @@ namespace Agravity.Public.Test.Api
             //string s = null;
             //string collectiontypeid = null;
             //string collectionid = null;
+            //string workspaceid = null;
             //string mode = null;
             //string filter = null;
             //string scopefilter = null;
             //string ids = null;
             //string portalId = null;
-            //var response = instance.HttpGetSearchFacetByName(name, s, collectiontypeid, collectionid, mode, filter, scopefilter, ids, portalId);
+            //var response = instance.HttpGetSearchFacetByName(name, s, collectiontypeid, collectionid, workspaceid, mode, filter, scopefilter, ids, portalId);
             //Assert.IsType<SearchFacet>(response);
         }
 
@@ -87,6 +88,7 @@ namespace Agravity.Public.Test.Api
             //int? skip = null;
             //string collectiontypeid = null;
             //string collectionid = null;
+            //string workspaceid = null;
             //string mode = null;
             //bool? expose = null;
             //string filter = null;
@@ -98,7 +100,7 @@ namespace Agravity.Public.Test.Api
             //string portalId = null;
             //bool? translations = null;
             //string acceptLanguage = null;
-            //var response = instance.HttpGlobalSearch(s, limit, skip, collectiontypeid, collectionid, mode, expose, filter, broadness, relId, scopefilter, orderby, ids, portalId, translations, acceptLanguage);
+            //var response = instance.HttpGlobalSearch(s, limit, skip, collectiontypeid, collectionid, workspaceid, mode, expose, filter, broadness, relId, scopefilter, orderby, ids, portalId, translations, acceptLanguage);
             //Assert.IsType<SearchResult>(response);
         }
 

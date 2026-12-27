@@ -4377,6 +4377,15 @@ paths:
         schema:
           type: string
         style: form
+      - description: Limits the result on all collection types of the given workspace.
+          Overwritten by collectiontypeid or collectionid parameter.
+        explode: true
+        in: query
+        name: workspaceid
+        required: false
+        schema:
+          type: string
+        style: form
       - description: "Two modes supported: \"any\" or \"all\" search terms should\
           \ be applied. (Only if Azure Search is enabled)"
         explode: true
@@ -4492,7 +4501,14 @@ paths:
           description: |-
             A required parameter is null. (Code: 870f62fe-827a-4ef3-98e7-7f309244ee00)<br>or provide at least parameter "s=" with search string (url encoded) (Code: de39bfb1-42e3-4edf-9651-5c4952524e69)<br>or limit is not a valid number! Can use 0 for defined limit. (Code: 7115dc96-99e3-47a4-827a-8cc63cc1ab68
             or skip is not a valid number! Can use 0 for defined skip. (Code: ad8237e0-236c-4404-8eaa-d81a9fa4e41c
-            or parameter "collectiontypeid=" is not valid (not in correct format or not found in system). (Code: 330e6abb-e77e-4193-9aa0-9dfce168c674)<br>or parameter "collectionid=" is not valid (not in correct format or not found in system). (Code: c20f1dfb-0d19-419e-96eb-f5dee44576fe)
+            or parameter "collectiontypeid=" is not valid (not in correct format or not found in system). (Code: 330e6abb-e77e-4193-9aa0-9dfce168c674)<br>or parameter "collectionid=" is not valid (not in correct format or not found in system). (Code: c20f1dfb-0d19-419e-96eb-f5dee44576fe)<br>or parameter "workspaceid=" is not valid (not in correct format or not found in system). (Code: c4f8a1d6-2e7b-4a93-b5c0-8d1e6f3a92b7)
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/agravityErrorResponse"
+          description: "The caller has no permission for the workspace in parameter\
+            \ \"workspaceid=\". (Code: 49b13134-2324-448e-a1ea-b996e4b84db8)"
         "401":
           description: Unauthorized. API Key not provided.
         "500":
@@ -4553,6 +4569,13 @@ paths:
               schema:
                 $ref: "#/components/schemas/agravityErrorResponse"
           description: The request body is invalid.
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/agravityErrorResponse"
+          description: "The caller has no permission for the workspace in parameter\
+            \ \"workspaceid=\". (Code: 49b13134-2324-448e-a1ea-b996e4b84db8)"
         "401":
           description: Unauthorized. API Key not provided.
         "500":
@@ -4596,6 +4619,15 @@ paths:
         explode: true
         in: query
         name: collectionid
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: Limits the result on all collection types of the given workspace.
+          Overwritten by collectiontypeid or collectionid parameter.
+        explode: true
+        in: query
+        name: workspaceid
         required: false
         schema:
           type: string
@@ -4668,7 +4700,16 @@ paths:
             \ parameter \"collectiontypeid=\" is not valid (not in correct format\
             \ or not found in system). (Code: 330e6abb-e77e-4193-9aa0-9dfce168c674)<br>or\
             \ parameter \"collectionid=\" is not valid (not in correct format or not\
-            \ found in system). (Code: c20f1dfb-0d19-419e-96eb-f5dee44576fe)"
+            \ found in system). (Code: c20f1dfb-0d19-419e-96eb-f5dee44576fe)<br>or\
+            \ parameter \"workspaceid=\" is not valid (not in correct format or not\
+            \ found in system). (Code: c4f8a1d6-2e7b-4a93-b5c0-8d1e6f3a92b7)"
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/agravityErrorResponse"
+          description: "The caller has no permission for the workspace in parameter\
+            \ \"workspaceid=\". (Code: 49b13134-2324-448e-a1ea-b996e4b84db8)"
         "401":
           description: Unauthorized. API Key not provided.
         "500":
@@ -8089,6 +8130,7 @@ components:
         skip: 4
         collectiontypeid: collectiontypeid
         collectionid: collectionid
+        workspaceid: workspaceid
         filter: filter
         orderby: orderby
         mode: mode
@@ -8112,6 +8154,9 @@ components:
           nullable: true
           type: string
         collectionid:
+          nullable: true
+          type: string
+        workspaceid:
           nullable: true
           type: string
         filter:
@@ -13443,6 +13488,7 @@ components:
           skip: 4
           collectiontypeid: collectiontypeid
           collectionid: collectionid
+          workspaceid: workspaceid
           filter: filter
           orderby: orderby
           mode: mode

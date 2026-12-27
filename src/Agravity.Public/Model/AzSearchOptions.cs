@@ -40,6 +40,7 @@ namespace Agravity.Public.Model
         /// <param name="skip">skip.</param>
         /// <param name="collectiontypeid">collectiontypeid.</param>
         /// <param name="collectionid">collectionid.</param>
+        /// <param name="workspaceid">workspaceid.</param>
         /// <param name="filter">filter.</param>
         /// <param name="orderby">orderby.</param>
         /// <param name="mode">mode.</param>
@@ -48,13 +49,14 @@ namespace Agravity.Public.Model
         /// <param name="ids">ids.</param>
         /// <param name="portalId">portalId.</param>
         /// <param name="scopefilter">scopefilter.</param>
-        public AzSearchOptions(string searchString = default, int? limit = default, int? skip = default, string collectiontypeid = default, string collectionid = default, string filter = default, string orderby = default, string mode = default, int? broadness = default, string relId = default, string ids = default, string portalId = default, string scopefilter = default)
+        public AzSearchOptions(string searchString = default, int? limit = default, int? skip = default, string collectiontypeid = default, string collectionid = default, string workspaceid = default, string filter = default, string orderby = default, string mode = default, int? broadness = default, string relId = default, string ids = default, string portalId = default, string scopefilter = default)
         {
             this.SearchString = searchString;
             this.Limit = limit;
             this.Skip = skip;
             this.Collectiontypeid = collectiontypeid;
             this.Collectionid = collectionid;
+            this.Workspaceid = workspaceid;
             this.Filter = filter;
             this.Orderby = orderby;
             this.Mode = mode;
@@ -94,6 +96,12 @@ namespace Agravity.Public.Model
         /// </summary>
         [DataMember(Name = "collectionid", EmitDefaultValue = true)]
         public string Collectionid { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Workspaceid
+        /// </summary>
+        [DataMember(Name = "workspaceid", EmitDefaultValue = true)]
+        public string Workspaceid { get; set; }
 
         /// <summary>
         /// Gets or Sets Filter
@@ -156,6 +164,7 @@ namespace Agravity.Public.Model
             sb.Append("  Skip: ").Append(Skip).Append("\n");
             sb.Append("  Collectiontypeid: ").Append(Collectiontypeid).Append("\n");
             sb.Append("  Collectionid: ").Append(Collectionid).Append("\n");
+            sb.Append("  Workspaceid: ").Append(Workspaceid).Append("\n");
             sb.Append("  Filter: ").Append(Filter).Append("\n");
             sb.Append("  Orderby: ").Append(Orderby).Append("\n");
             sb.Append("  Mode: ").Append(Mode).Append("\n");

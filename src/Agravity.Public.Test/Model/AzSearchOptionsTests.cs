@@ -101,6 +101,15 @@ namespace Agravity.Public.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'Workspaceid'
+        /// </summary>
+        [Fact]
+        public void WorkspaceidTest()
+        {
+            // TODO unit test for the property 'Workspaceid'
+        }
+
+        /// <summary>
         /// Test the property 'Filter'
         /// </summary>
         [Fact]

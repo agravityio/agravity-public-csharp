@@ -38,6 +38,7 @@ namespace Agravity.Public.Api
         /// <param name="s">The search string which should be found.</param>
         /// <param name="collectiontypeid">Limits the result on all collections from the given collectiontypeid parameter. (optional)</param>
         /// <param name="collectionid">Limits the result on collection id (and siblings). Will be overwritten by collectiontypeid parameter. (optional)</param>
+        /// <param name="workspaceid">Limits the result on all collection types of the given workspace. Overwritten by collectiontypeid or collectionid parameter. (optional)</param>
         /// <param name="mode">Two modes supported: \&quot;any\&quot; or \&quot;all\&quot; search terms should be applied. (Only if Azure Search is enabled) (optional)</param>
         /// <param name="filter">Key value filter for filterable strings and string collections separated by special &#39;,,,&#39;. For date or numbers \&quot;&lt;\&quot;, \&quot;&#x3D;\&quot; and \&quot;&gt;\&quot; are possible. Mode influences AND (all) and OR (any) of all filters. Multiple filters are separated by semicolons. (Only if Azure Search is enabled) (optional)</param>
         /// <param name="scopefilter">Colon separated key value filter for additional scopes. It applies the same conventions as for filter parameter. (optional)</param>
@@ -45,7 +46,7 @@ namespace Agravity.Public.Api
         /// <param name="portalId">If the search should be redirected to a specific portal. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>SearchFacet</returns>
-        SearchFacet HttpGetSearchFacetByName(string name, string s, string collectiontypeid = default, string collectionid = default, string mode = default, string filter = default, string scopefilter = default, string ids = default, string portalId = default, int operationIndex = 0);
+        SearchFacet HttpGetSearchFacetByName(string name, string s, string collectiontypeid = default, string collectionid = default, string workspaceid = default, string mode = default, string filter = default, string scopefilter = default, string ids = default, string portalId = default, int operationIndex = 0);
 
         /// <summary>
         /// 
@@ -58,6 +59,7 @@ namespace Agravity.Public.Api
         /// <param name="s">The search string which should be found.</param>
         /// <param name="collectiontypeid">Limits the result on all collections from the given collectiontypeid parameter. (optional)</param>
         /// <param name="collectionid">Limits the result on collection id (and siblings). Will be overwritten by collectiontypeid parameter. (optional)</param>
+        /// <param name="workspaceid">Limits the result on all collection types of the given workspace. Overwritten by collectiontypeid or collectionid parameter. (optional)</param>
         /// <param name="mode">Two modes supported: \&quot;any\&quot; or \&quot;all\&quot; search terms should be applied. (Only if Azure Search is enabled) (optional)</param>
         /// <param name="filter">Key value filter for filterable strings and string collections separated by special &#39;,,,&#39;. For date or numbers \&quot;&lt;\&quot;, \&quot;&#x3D;\&quot; and \&quot;&gt;\&quot; are possible. Mode influences AND (all) and OR (any) of all filters. Multiple filters are separated by semicolons. (Only if Azure Search is enabled) (optional)</param>
         /// <param name="scopefilter">Colon separated key value filter for additional scopes. It applies the same conventions as for filter parameter. (optional)</param>
@@ -65,7 +67,7 @@ namespace Agravity.Public.Api
         /// <param name="portalId">If the search should be redirected to a specific portal. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of SearchFacet</returns>
-        ApiResponse<SearchFacet> HttpGetSearchFacetByNameWithHttpInfo(string name, string s, string collectiontypeid = default, string collectionid = default, string mode = default, string filter = default, string scopefilter = default, string ids = default, string portalId = default, int operationIndex = 0);
+        ApiResponse<SearchFacet> HttpGetSearchFacetByNameWithHttpInfo(string name, string s, string collectiontypeid = default, string collectionid = default, string workspaceid = default, string mode = default, string filter = default, string scopefilter = default, string ids = default, string portalId = default, int operationIndex = 0);
         /// <summary>
         /// 
         /// </summary>
@@ -78,6 +80,7 @@ namespace Agravity.Public.Api
         /// <param name="skip">(default: 0) - Used for paging - how many items should be skipped before next limit results will be fetched. (optional)</param>
         /// <param name="collectiontypeid">Limits the result on all collections from the given collectiontypeid parameter. (optional)</param>
         /// <param name="collectionid">Limits the result on collection id (and siblings). Will be overwritten by collectiontypeid parameter. (optional)</param>
+        /// <param name="workspaceid">Limits the result on all collection types of the given workspace. Overwritten by collectiontypeid or collectionid parameter. (optional)</param>
         /// <param name="mode">Two modes supported: \&quot;any\&quot; or \&quot;all\&quot; search terms should be applied. (Only if Azure Search is enabled) (optional)</param>
         /// <param name="expose">This will expose the thumbnail asset blob incl. URL with SAS Token. (optional)</param>
         /// <param name="filter">Colon separated key value filter for filterable strings and string collections. For date or numbers \&quot;&lt;\&quot;, \&quot;&#x3D;\&quot; and \&quot;&gt;\&quot; are possible. Mode influences AND (all) and OR (any) of all filters. Multiple filters are separated by semicolons. (Only if Azure Search is enabled) (optional)</param>
@@ -91,7 +94,7 @@ namespace Agravity.Public.Api
         /// <param name="acceptLanguage">The requested language of the response. If not matching it falls back to default language. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>SearchResult</returns>
-        SearchResult HttpGlobalSearch(string s, int? limit = default, int? skip = default, string collectiontypeid = default, string collectionid = default, string mode = default, bool? expose = default, string filter = default, int? broadness = default, string relId = default, string scopefilter = default, string orderby = default, string ids = default, string portalId = default, bool? translations = default, string acceptLanguage = default, int operationIndex = 0);
+        SearchResult HttpGlobalSearch(string s, int? limit = default, int? skip = default, string collectiontypeid = default, string collectionid = default, string workspaceid = default, string mode = default, bool? expose = default, string filter = default, int? broadness = default, string relId = default, string scopefilter = default, string orderby = default, string ids = default, string portalId = default, bool? translations = default, string acceptLanguage = default, int operationIndex = 0);
 
         /// <summary>
         /// 
@@ -105,6 +108,7 @@ namespace Agravity.Public.Api
         /// <param name="skip">(default: 0) - Used for paging - how many items should be skipped before next limit results will be fetched. (optional)</param>
         /// <param name="collectiontypeid">Limits the result on all collections from the given collectiontypeid parameter. (optional)</param>
         /// <param name="collectionid">Limits the result on collection id (and siblings). Will be overwritten by collectiontypeid parameter. (optional)</param>
+        /// <param name="workspaceid">Limits the result on all collection types of the given workspace. Overwritten by collectiontypeid or collectionid parameter. (optional)</param>
         /// <param name="mode">Two modes supported: \&quot;any\&quot; or \&quot;all\&quot; search terms should be applied. (Only if Azure Search is enabled) (optional)</param>
         /// <param name="expose">This will expose the thumbnail asset blob incl. URL with SAS Token. (optional)</param>
         /// <param name="filter">Colon separated key value filter for filterable strings and string collections. For date or numbers \&quot;&lt;\&quot;, \&quot;&#x3D;\&quot; and \&quot;&gt;\&quot; are possible. Mode influences AND (all) and OR (any) of all filters. Multiple filters are separated by semicolons. (Only if Azure Search is enabled) (optional)</param>
@@ -118,7 +122,7 @@ namespace Agravity.Public.Api
         /// <param name="acceptLanguage">The requested language of the response. If not matching it falls back to default language. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of SearchResult</returns>
-        ApiResponse<SearchResult> HttpGlobalSearchWithHttpInfo(string s, int? limit = default, int? skip = default, string collectiontypeid = default, string collectionid = default, string mode = default, bool? expose = default, string filter = default, int? broadness = default, string relId = default, string scopefilter = default, string orderby = default, string ids = default, string portalId = default, bool? translations = default, string acceptLanguage = default, int operationIndex = 0);
+        ApiResponse<SearchResult> HttpGlobalSearchWithHttpInfo(string s, int? limit = default, int? skip = default, string collectiontypeid = default, string collectionid = default, string workspaceid = default, string mode = default, bool? expose = default, string filter = default, int? broadness = default, string relId = default, string scopefilter = default, string orderby = default, string ids = default, string portalId = default, bool? translations = default, string acceptLanguage = default, int operationIndex = 0);
         /// <summary>
         /// 
         /// </summary>
@@ -191,6 +195,7 @@ namespace Agravity.Public.Api
         /// <param name="s">The search string which should be found.</param>
         /// <param name="collectiontypeid">Limits the result on all collections from the given collectiontypeid parameter. (optional)</param>
         /// <param name="collectionid">Limits the result on collection id (and siblings). Will be overwritten by collectiontypeid parameter. (optional)</param>
+        /// <param name="workspaceid">Limits the result on all collection types of the given workspace. Overwritten by collectiontypeid or collectionid parameter. (optional)</param>
         /// <param name="mode">Two modes supported: \&quot;any\&quot; or \&quot;all\&quot; search terms should be applied. (Only if Azure Search is enabled) (optional)</param>
         /// <param name="filter">Key value filter for filterable strings and string collections separated by special &#39;,,,&#39;. For date or numbers \&quot;&lt;\&quot;, \&quot;&#x3D;\&quot; and \&quot;&gt;\&quot; are possible. Mode influences AND (all) and OR (any) of all filters. Multiple filters are separated by semicolons. (Only if Azure Search is enabled) (optional)</param>
         /// <param name="scopefilter">Colon separated key value filter for additional scopes. It applies the same conventions as for filter parameter. (optional)</param>
@@ -199,7 +204,7 @@ namespace Agravity.Public.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SearchFacet</returns>
-        System.Threading.Tasks.Task<SearchFacet> HttpGetSearchFacetByNameAsync(string name, string s, string collectiontypeid = default, string collectionid = default, string mode = default, string filter = default, string scopefilter = default, string ids = default, string portalId = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<SearchFacet> HttpGetSearchFacetByNameAsync(string name, string s, string collectiontypeid = default, string collectionid = default, string workspaceid = default, string mode = default, string filter = default, string scopefilter = default, string ids = default, string portalId = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -212,6 +217,7 @@ namespace Agravity.Public.Api
         /// <param name="s">The search string which should be found.</param>
         /// <param name="collectiontypeid">Limits the result on all collections from the given collectiontypeid parameter. (optional)</param>
         /// <param name="collectionid">Limits the result on collection id (and siblings). Will be overwritten by collectiontypeid parameter. (optional)</param>
+        /// <param name="workspaceid">Limits the result on all collection types of the given workspace. Overwritten by collectiontypeid or collectionid parameter. (optional)</param>
         /// <param name="mode">Two modes supported: \&quot;any\&quot; or \&quot;all\&quot; search terms should be applied. (Only if Azure Search is enabled) (optional)</param>
         /// <param name="filter">Key value filter for filterable strings and string collections separated by special &#39;,,,&#39;. For date or numbers \&quot;&lt;\&quot;, \&quot;&#x3D;\&quot; and \&quot;&gt;\&quot; are possible. Mode influences AND (all) and OR (any) of all filters. Multiple filters are separated by semicolons. (Only if Azure Search is enabled) (optional)</param>
         /// <param name="scopefilter">Colon separated key value filter for additional scopes. It applies the same conventions as for filter parameter. (optional)</param>
@@ -220,7 +226,7 @@ namespace Agravity.Public.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SearchFacet)</returns>
-        System.Threading.Tasks.Task<ApiResponse<SearchFacet>> HttpGetSearchFacetByNameWithHttpInfoAsync(string name, string s, string collectiontypeid = default, string collectionid = default, string mode = default, string filter = default, string scopefilter = default, string ids = default, string portalId = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<SearchFacet>> HttpGetSearchFacetByNameWithHttpInfoAsync(string name, string s, string collectiontypeid = default, string collectionid = default, string workspaceid = default, string mode = default, string filter = default, string scopefilter = default, string ids = default, string portalId = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// 
         /// </summary>
@@ -233,6 +239,7 @@ namespace Agravity.Public.Api
         /// <param name="skip">(default: 0) - Used for paging - how many items should be skipped before next limit results will be fetched. (optional)</param>
         /// <param name="collectiontypeid">Limits the result on all collections from the given collectiontypeid parameter. (optional)</param>
         /// <param name="collectionid">Limits the result on collection id (and siblings). Will be overwritten by collectiontypeid parameter. (optional)</param>
+        /// <param name="workspaceid">Limits the result on all collection types of the given workspace. Overwritten by collectiontypeid or collectionid parameter. (optional)</param>
         /// <param name="mode">Two modes supported: \&quot;any\&quot; or \&quot;all\&quot; search terms should be applied. (Only if Azure Search is enabled) (optional)</param>
         /// <param name="expose">This will expose the thumbnail asset blob incl. URL with SAS Token. (optional)</param>
         /// <param name="filter">Colon separated key value filter for filterable strings and string collections. For date or numbers \&quot;&lt;\&quot;, \&quot;&#x3D;\&quot; and \&quot;&gt;\&quot; are possible. Mode influences AND (all) and OR (any) of all filters. Multiple filters are separated by semicolons. (Only if Azure Search is enabled) (optional)</param>
@@ -247,7 +254,7 @@ namespace Agravity.Public.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SearchResult</returns>
-        System.Threading.Tasks.Task<SearchResult> HttpGlobalSearchAsync(string s, int? limit = default, int? skip = default, string collectiontypeid = default, string collectionid = default, string mode = default, bool? expose = default, string filter = default, int? broadness = default, string relId = default, string scopefilter = default, string orderby = default, string ids = default, string portalId = default, bool? translations = default, string acceptLanguage = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<SearchResult> HttpGlobalSearchAsync(string s, int? limit = default, int? skip = default, string collectiontypeid = default, string collectionid = default, string workspaceid = default, string mode = default, bool? expose = default, string filter = default, int? broadness = default, string relId = default, string scopefilter = default, string orderby = default, string ids = default, string portalId = default, bool? translations = default, string acceptLanguage = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -261,6 +268,7 @@ namespace Agravity.Public.Api
         /// <param name="skip">(default: 0) - Used for paging - how many items should be skipped before next limit results will be fetched. (optional)</param>
         /// <param name="collectiontypeid">Limits the result on all collections from the given collectiontypeid parameter. (optional)</param>
         /// <param name="collectionid">Limits the result on collection id (and siblings). Will be overwritten by collectiontypeid parameter. (optional)</param>
+        /// <param name="workspaceid">Limits the result on all collection types of the given workspace. Overwritten by collectiontypeid or collectionid parameter. (optional)</param>
         /// <param name="mode">Two modes supported: \&quot;any\&quot; or \&quot;all\&quot; search terms should be applied. (Only if Azure Search is enabled) (optional)</param>
         /// <param name="expose">This will expose the thumbnail asset blob incl. URL with SAS Token. (optional)</param>
         /// <param name="filter">Colon separated key value filter for filterable strings and string collections. For date or numbers \&quot;&lt;\&quot;, \&quot;&#x3D;\&quot; and \&quot;&gt;\&quot; are possible. Mode influences AND (all) and OR (any) of all filters. Multiple filters are separated by semicolons. (Only if Azure Search is enabled) (optional)</param>
@@ -275,7 +283,7 @@ namespace Agravity.Public.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SearchResult)</returns>
-        System.Threading.Tasks.Task<ApiResponse<SearchResult>> HttpGlobalSearchWithHttpInfoAsync(string s, int? limit = default, int? skip = default, string collectiontypeid = default, string collectionid = default, string mode = default, bool? expose = default, string filter = default, int? broadness = default, string relId = default, string scopefilter = default, string orderby = default, string ids = default, string portalId = default, bool? translations = default, string acceptLanguage = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<SearchResult>> HttpGlobalSearchWithHttpInfoAsync(string s, int? limit = default, int? skip = default, string collectiontypeid = default, string collectionid = default, string workspaceid = default, string mode = default, bool? expose = default, string filter = default, int? broadness = default, string relId = default, string scopefilter = default, string orderby = default, string ids = default, string portalId = default, bool? translations = default, string acceptLanguage = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// 
         /// </summary>
@@ -460,6 +468,7 @@ namespace Agravity.Public.Api
         /// <param name="s">The search string which should be found.</param>
         /// <param name="collectiontypeid">Limits the result on all collections from the given collectiontypeid parameter. (optional)</param>
         /// <param name="collectionid">Limits the result on collection id (and siblings). Will be overwritten by collectiontypeid parameter. (optional)</param>
+        /// <param name="workspaceid">Limits the result on all collection types of the given workspace. Overwritten by collectiontypeid or collectionid parameter. (optional)</param>
         /// <param name="mode">Two modes supported: \&quot;any\&quot; or \&quot;all\&quot; search terms should be applied. (Only if Azure Search is enabled) (optional)</param>
         /// <param name="filter">Key value filter for filterable strings and string collections separated by special &#39;,,,&#39;. For date or numbers \&quot;&lt;\&quot;, \&quot;&#x3D;\&quot; and \&quot;&gt;\&quot; are possible. Mode influences AND (all) and OR (any) of all filters. Multiple filters are separated by semicolons. (Only if Azure Search is enabled) (optional)</param>
         /// <param name="scopefilter">Colon separated key value filter for additional scopes. It applies the same conventions as for filter parameter. (optional)</param>
@@ -467,9 +476,9 @@ namespace Agravity.Public.Api
         /// <param name="portalId">If the search should be redirected to a specific portal. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>SearchFacet</returns>
-        public SearchFacet HttpGetSearchFacetByName(string name, string s, string collectiontypeid = default, string collectionid = default, string mode = default, string filter = default, string scopefilter = default, string ids = default, string portalId = default, int operationIndex = 0)
+        public SearchFacet HttpGetSearchFacetByName(string name, string s, string collectiontypeid = default, string collectionid = default, string workspaceid = default, string mode = default, string filter = default, string scopefilter = default, string ids = default, string portalId = default, int operationIndex = 0)
         {
-            Agravity.Public.Client.ApiResponse<SearchFacet> localVarResponse = HttpGetSearchFacetByNameWithHttpInfo(name, s, collectiontypeid, collectionid, mode, filter, scopefilter, ids, portalId);
+            Agravity.Public.Client.ApiResponse<SearchFacet> localVarResponse = HttpGetSearchFacetByNameWithHttpInfo(name, s, collectiontypeid, collectionid, workspaceid, mode, filter, scopefilter, ids, portalId);
             return localVarResponse.Data;
         }
 
@@ -481,6 +490,7 @@ namespace Agravity.Public.Api
         /// <param name="s">The search string which should be found.</param>
         /// <param name="collectiontypeid">Limits the result on all collections from the given collectiontypeid parameter. (optional)</param>
         /// <param name="collectionid">Limits the result on collection id (and siblings). Will be overwritten by collectiontypeid parameter. (optional)</param>
+        /// <param name="workspaceid">Limits the result on all collection types of the given workspace. Overwritten by collectiontypeid or collectionid parameter. (optional)</param>
         /// <param name="mode">Two modes supported: \&quot;any\&quot; or \&quot;all\&quot; search terms should be applied. (Only if Azure Search is enabled) (optional)</param>
         /// <param name="filter">Key value filter for filterable strings and string collections separated by special &#39;,,,&#39;. For date or numbers \&quot;&lt;\&quot;, \&quot;&#x3D;\&quot; and \&quot;&gt;\&quot; are possible. Mode influences AND (all) and OR (any) of all filters. Multiple filters are separated by semicolons. (Only if Azure Search is enabled) (optional)</param>
         /// <param name="scopefilter">Colon separated key value filter for additional scopes. It applies the same conventions as for filter parameter. (optional)</param>
@@ -488,7 +498,7 @@ namespace Agravity.Public.Api
         /// <param name="portalId">If the search should be redirected to a specific portal. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of SearchFacet</returns>
-        public Agravity.Public.Client.ApiResponse<SearchFacet> HttpGetSearchFacetByNameWithHttpInfo(string name, string s, string collectiontypeid = default, string collectionid = default, string mode = default, string filter = default, string scopefilter = default, string ids = default, string portalId = default, int operationIndex = 0)
+        public Agravity.Public.Client.ApiResponse<SearchFacet> HttpGetSearchFacetByNameWithHttpInfo(string name, string s, string collectiontypeid = default, string collectionid = default, string workspaceid = default, string mode = default, string filter = default, string scopefilter = default, string ids = default, string portalId = default, int operationIndex = 0)
         {
             // verify the required parameter 'name' is set
             if (name == null)
@@ -534,6 +544,10 @@ namespace Agravity.Public.Api
             if (collectionid != null)
             {
                 localVarRequestOptions.QueryParameters.Add(Agravity.Public.Client.ClientUtils.ParameterToMultiMap("", "collectionid", collectionid));
+            }
+            if (workspaceid != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Agravity.Public.Client.ClientUtils.ParameterToMultiMap("", "workspaceid", workspaceid));
             }
             if (mode != null)
             {
@@ -587,6 +601,7 @@ namespace Agravity.Public.Api
         /// <param name="s">The search string which should be found.</param>
         /// <param name="collectiontypeid">Limits the result on all collections from the given collectiontypeid parameter. (optional)</param>
         /// <param name="collectionid">Limits the result on collection id (and siblings). Will be overwritten by collectiontypeid parameter. (optional)</param>
+        /// <param name="workspaceid">Limits the result on all collection types of the given workspace. Overwritten by collectiontypeid or collectionid parameter. (optional)</param>
         /// <param name="mode">Two modes supported: \&quot;any\&quot; or \&quot;all\&quot; search terms should be applied. (Only if Azure Search is enabled) (optional)</param>
         /// <param name="filter">Key value filter for filterable strings and string collections separated by special &#39;,,,&#39;. For date or numbers \&quot;&lt;\&quot;, \&quot;&#x3D;\&quot; and \&quot;&gt;\&quot; are possible. Mode influences AND (all) and OR (any) of all filters. Multiple filters are separated by semicolons. (Only if Azure Search is enabled) (optional)</param>
         /// <param name="scopefilter">Colon separated key value filter for additional scopes. It applies the same conventions as for filter parameter. (optional)</param>
@@ -595,9 +610,9 @@ namespace Agravity.Public.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SearchFacet</returns>
-        public async System.Threading.Tasks.Task<SearchFacet> HttpGetSearchFacetByNameAsync(string name, string s, string collectiontypeid = default, string collectionid = default, string mode = default, string filter = default, string scopefilter = default, string ids = default, string portalId = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<SearchFacet> HttpGetSearchFacetByNameAsync(string name, string s, string collectiontypeid = default, string collectionid = default, string workspaceid = default, string mode = default, string filter = default, string scopefilter = default, string ids = default, string portalId = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
-            Agravity.Public.Client.ApiResponse<SearchFacet> localVarResponse = await HttpGetSearchFacetByNameWithHttpInfoAsync(name, s, collectiontypeid, collectionid, mode, filter, scopefilter, ids, portalId, operationIndex, cancellationToken).ConfigureAwait(false);
+            Agravity.Public.Client.ApiResponse<SearchFacet> localVarResponse = await HttpGetSearchFacetByNameWithHttpInfoAsync(name, s, collectiontypeid, collectionid, workspaceid, mode, filter, scopefilter, ids, portalId, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -609,6 +624,7 @@ namespace Agravity.Public.Api
         /// <param name="s">The search string which should be found.</param>
         /// <param name="collectiontypeid">Limits the result on all collections from the given collectiontypeid parameter. (optional)</param>
         /// <param name="collectionid">Limits the result on collection id (and siblings). Will be overwritten by collectiontypeid parameter. (optional)</param>
+        /// <param name="workspaceid">Limits the result on all collection types of the given workspace. Overwritten by collectiontypeid or collectionid parameter. (optional)</param>
         /// <param name="mode">Two modes supported: \&quot;any\&quot; or \&quot;all\&quot; search terms should be applied. (Only if Azure Search is enabled) (optional)</param>
         /// <param name="filter">Key value filter for filterable strings and string collections separated by special &#39;,,,&#39;. For date or numbers \&quot;&lt;\&quot;, \&quot;&#x3D;\&quot; and \&quot;&gt;\&quot; are possible. Mode influences AND (all) and OR (any) of all filters. Multiple filters are separated by semicolons. (Only if Azure Search is enabled) (optional)</param>
         /// <param name="scopefilter">Colon separated key value filter for additional scopes. It applies the same conventions as for filter parameter. (optional)</param>
@@ -617,7 +633,7 @@ namespace Agravity.Public.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SearchFacet)</returns>
-        public async System.Threading.Tasks.Task<Agravity.Public.Client.ApiResponse<SearchFacet>> HttpGetSearchFacetByNameWithHttpInfoAsync(string name, string s, string collectiontypeid = default, string collectionid = default, string mode = default, string filter = default, string scopefilter = default, string ids = default, string portalId = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Agravity.Public.Client.ApiResponse<SearchFacet>> HttpGetSearchFacetByNameWithHttpInfoAsync(string name, string s, string collectiontypeid = default, string collectionid = default, string workspaceid = default, string mode = default, string filter = default, string scopefilter = default, string ids = default, string portalId = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'name' is set
             if (name == null)
@@ -663,6 +679,10 @@ namespace Agravity.Public.Api
             if (collectionid != null)
             {
                 localVarRequestOptions.QueryParameters.Add(Agravity.Public.Client.ClientUtils.ParameterToMultiMap("", "collectionid", collectionid));
+            }
+            if (workspaceid != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Agravity.Public.Client.ClientUtils.ParameterToMultiMap("", "workspaceid", workspaceid));
             }
             if (mode != null)
             {
@@ -718,6 +738,7 @@ namespace Agravity.Public.Api
         /// <param name="skip">(default: 0) - Used for paging - how many items should be skipped before next limit results will be fetched. (optional)</param>
         /// <param name="collectiontypeid">Limits the result on all collections from the given collectiontypeid parameter. (optional)</param>
         /// <param name="collectionid">Limits the result on collection id (and siblings). Will be overwritten by collectiontypeid parameter. (optional)</param>
+        /// <param name="workspaceid">Limits the result on all collection types of the given workspace. Overwritten by collectiontypeid or collectionid parameter. (optional)</param>
         /// <param name="mode">Two modes supported: \&quot;any\&quot; or \&quot;all\&quot; search terms should be applied. (Only if Azure Search is enabled) (optional)</param>
         /// <param name="expose">This will expose the thumbnail asset blob incl. URL with SAS Token. (optional)</param>
         /// <param name="filter">Colon separated key value filter for filterable strings and string collections. For date or numbers \&quot;&lt;\&quot;, \&quot;&#x3D;\&quot; and \&quot;&gt;\&quot; are possible. Mode influences AND (all) and OR (any) of all filters. Multiple filters are separated by semicolons. (Only if Azure Search is enabled) (optional)</param>
@@ -731,9 +752,9 @@ namespace Agravity.Public.Api
         /// <param name="acceptLanguage">The requested language of the response. If not matching it falls back to default language. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>SearchResult</returns>
-        public SearchResult HttpGlobalSearch(string s, int? limit = default, int? skip = default, string collectiontypeid = default, string collectionid = default, string mode = default, bool? expose = default, string filter = default, int? broadness = default, string relId = default, string scopefilter = default, string orderby = default, string ids = default, string portalId = default, bool? translations = default, string acceptLanguage = default, int operationIndex = 0)
+        public SearchResult HttpGlobalSearch(string s, int? limit = default, int? skip = default, string collectiontypeid = default, string collectionid = default, string workspaceid = default, string mode = default, bool? expose = default, string filter = default, int? broadness = default, string relId = default, string scopefilter = default, string orderby = default, string ids = default, string portalId = default, bool? translations = default, string acceptLanguage = default, int operationIndex = 0)
         {
-            Agravity.Public.Client.ApiResponse<SearchResult> localVarResponse = HttpGlobalSearchWithHttpInfo(s, limit, skip, collectiontypeid, collectionid, mode, expose, filter, broadness, relId, scopefilter, orderby, ids, portalId, translations, acceptLanguage);
+            Agravity.Public.Client.ApiResponse<SearchResult> localVarResponse = HttpGlobalSearchWithHttpInfo(s, limit, skip, collectiontypeid, collectionid, workspaceid, mode, expose, filter, broadness, relId, scopefilter, orderby, ids, portalId, translations, acceptLanguage);
             return localVarResponse.Data;
         }
 
@@ -746,6 +767,7 @@ namespace Agravity.Public.Api
         /// <param name="skip">(default: 0) - Used for paging - how many items should be skipped before next limit results will be fetched. (optional)</param>
         /// <param name="collectiontypeid">Limits the result on all collections from the given collectiontypeid parameter. (optional)</param>
         /// <param name="collectionid">Limits the result on collection id (and siblings). Will be overwritten by collectiontypeid parameter. (optional)</param>
+        /// <param name="workspaceid">Limits the result on all collection types of the given workspace. Overwritten by collectiontypeid or collectionid parameter. (optional)</param>
         /// <param name="mode">Two modes supported: \&quot;any\&quot; or \&quot;all\&quot; search terms should be applied. (Only if Azure Search is enabled) (optional)</param>
         /// <param name="expose">This will expose the thumbnail asset blob incl. URL with SAS Token. (optional)</param>
         /// <param name="filter">Colon separated key value filter for filterable strings and string collections. For date or numbers \&quot;&lt;\&quot;, \&quot;&#x3D;\&quot; and \&quot;&gt;\&quot; are possible. Mode influences AND (all) and OR (any) of all filters. Multiple filters are separated by semicolons. (Only if Azure Search is enabled) (optional)</param>
@@ -759,7 +781,7 @@ namespace Agravity.Public.Api
         /// <param name="acceptLanguage">The requested language of the response. If not matching it falls back to default language. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of SearchResult</returns>
-        public Agravity.Public.Client.ApiResponse<SearchResult> HttpGlobalSearchWithHttpInfo(string s, int? limit = default, int? skip = default, string collectiontypeid = default, string collectionid = default, string mode = default, bool? expose = default, string filter = default, int? broadness = default, string relId = default, string scopefilter = default, string orderby = default, string ids = default, string portalId = default, bool? translations = default, string acceptLanguage = default, int operationIndex = 0)
+        public Agravity.Public.Client.ApiResponse<SearchResult> HttpGlobalSearchWithHttpInfo(string s, int? limit = default, int? skip = default, string collectiontypeid = default, string collectionid = default, string workspaceid = default, string mode = default, bool? expose = default, string filter = default, int? broadness = default, string relId = default, string scopefilter = default, string orderby = default, string ids = default, string portalId = default, bool? translations = default, string acceptLanguage = default, int operationIndex = 0)
         {
             // verify the required parameter 's' is set
             if (s == null)
@@ -806,6 +828,10 @@ namespace Agravity.Public.Api
             if (collectionid != null)
             {
                 localVarRequestOptions.QueryParameters.Add(Agravity.Public.Client.ClientUtils.ParameterToMultiMap("", "collectionid", collectionid));
+            }
+            if (workspaceid != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Agravity.Public.Client.ClientUtils.ParameterToMultiMap("", "workspaceid", workspaceid));
             }
             if (mode != null)
             {
@@ -884,6 +910,7 @@ namespace Agravity.Public.Api
         /// <param name="skip">(default: 0) - Used for paging - how many items should be skipped before next limit results will be fetched. (optional)</param>
         /// <param name="collectiontypeid">Limits the result on all collections from the given collectiontypeid parameter. (optional)</param>
         /// <param name="collectionid">Limits the result on collection id (and siblings). Will be overwritten by collectiontypeid parameter. (optional)</param>
+        /// <param name="workspaceid">Limits the result on all collection types of the given workspace. Overwritten by collectiontypeid or collectionid parameter. (optional)</param>
         /// <param name="mode">Two modes supported: \&quot;any\&quot; or \&quot;all\&quot; search terms should be applied. (Only if Azure Search is enabled) (optional)</param>
         /// <param name="expose">This will expose the thumbnail asset blob incl. URL with SAS Token. (optional)</param>
         /// <param name="filter">Colon separated key value filter for filterable strings and string collections. For date or numbers \&quot;&lt;\&quot;, \&quot;&#x3D;\&quot; and \&quot;&gt;\&quot; are possible. Mode influences AND (all) and OR (any) of all filters. Multiple filters are separated by semicolons. (Only if Azure Search is enabled) (optional)</param>
@@ -898,9 +925,9 @@ namespace Agravity.Public.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SearchResult</returns>
-        public async System.Threading.Tasks.Task<SearchResult> HttpGlobalSearchAsync(string s, int? limit = default, int? skip = default, string collectiontypeid = default, string collectionid = default, string mode = default, bool? expose = default, string filter = default, int? broadness = default, string relId = default, string scopefilter = default, string orderby = default, string ids = default, string portalId = default, bool? translations = default, string acceptLanguage = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<SearchResult> HttpGlobalSearchAsync(string s, int? limit = default, int? skip = default, string collectiontypeid = default, string collectionid = default, string workspaceid = default, string mode = default, bool? expose = default, string filter = default, int? broadness = default, string relId = default, string scopefilter = default, string orderby = default, string ids = default, string portalId = default, bool? translations = default, string acceptLanguage = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
-            Agravity.Public.Client.ApiResponse<SearchResult> localVarResponse = await HttpGlobalSearchWithHttpInfoAsync(s, limit, skip, collectiontypeid, collectionid, mode, expose, filter, broadness, relId, scopefilter, orderby, ids, portalId, translations, acceptLanguage, operationIndex, cancellationToken).ConfigureAwait(false);
+            Agravity.Public.Client.ApiResponse<SearchResult> localVarResponse = await HttpGlobalSearchWithHttpInfoAsync(s, limit, skip, collectiontypeid, collectionid, workspaceid, mode, expose, filter, broadness, relId, scopefilter, orderby, ids, portalId, translations, acceptLanguage, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -913,6 +940,7 @@ namespace Agravity.Public.Api
         /// <param name="skip">(default: 0) - Used for paging - how many items should be skipped before next limit results will be fetched. (optional)</param>
         /// <param name="collectiontypeid">Limits the result on all collections from the given collectiontypeid parameter. (optional)</param>
         /// <param name="collectionid">Limits the result on collection id (and siblings). Will be overwritten by collectiontypeid parameter. (optional)</param>
+        /// <param name="workspaceid">Limits the result on all collection types of the given workspace. Overwritten by collectiontypeid or collectionid parameter. (optional)</param>
         /// <param name="mode">Two modes supported: \&quot;any\&quot; or \&quot;all\&quot; search terms should be applied. (Only if Azure Search is enabled) (optional)</param>
         /// <param name="expose">This will expose the thumbnail asset blob incl. URL with SAS Token. (optional)</param>
         /// <param name="filter">Colon separated key value filter for filterable strings and string collections. For date or numbers \&quot;&lt;\&quot;, \&quot;&#x3D;\&quot; and \&quot;&gt;\&quot; are possible. Mode influences AND (all) and OR (any) of all filters. Multiple filters are separated by semicolons. (Only if Azure Search is enabled) (optional)</param>
@@ -927,7 +955,7 @@ namespace Agravity.Public.Api
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SearchResult)</returns>
-        public async System.Threading.Tasks.Task<Agravity.Public.Client.ApiResponse<SearchResult>> HttpGlobalSearchWithHttpInfoAsync(string s, int? limit = default, int? skip = default, string collectiontypeid = default, string collectionid = default, string mode = default, bool? expose = default, string filter = default, int? broadness = default, string relId = default, string scopefilter = default, string orderby = default, string ids = default, string portalId = default, bool? translations = default, string acceptLanguage = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Agravity.Public.Client.ApiResponse<SearchResult>> HttpGlobalSearchWithHttpInfoAsync(string s, int? limit = default, int? skip = default, string collectiontypeid = default, string collectionid = default, string workspaceid = default, string mode = default, bool? expose = default, string filter = default, int? broadness = default, string relId = default, string scopefilter = default, string orderby = default, string ids = default, string portalId = default, bool? translations = default, string acceptLanguage = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 's' is set
             if (s == null)
@@ -974,6 +1002,10 @@ namespace Agravity.Public.Api
             if (collectionid != null)
             {
                 localVarRequestOptions.QueryParameters.Add(Agravity.Public.Client.ClientUtils.ParameterToMultiMap("", "collectionid", collectionid));
+            }
+            if (workspaceid != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Agravity.Public.Client.ClientUtils.ParameterToMultiMap("", "workspaceid", workspaceid));
             }
             if (mode != null)
             {

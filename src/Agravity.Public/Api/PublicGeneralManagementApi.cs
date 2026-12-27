@@ -85,9 +85,10 @@ namespace Agravity.Public.Api
         /// </remarks>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId">The instance ID of the durable function.</param>
+        /// <param name="token">The callback token the backend issued for this instance (part of the callback URL). Requests without a valid token are rejected. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>AgravityInfoResponse</returns>
-        AgravityInfoResponse HttpTriggerDurableContinue(string instanceId, int operationIndex = 0);
+        AgravityInfoResponse HttpTriggerDurableContinue(string instanceId, string token = default, int operationIndex = 0);
 
         /// <summary>
         /// 
@@ -97,9 +98,10 @@ namespace Agravity.Public.Api
         /// </remarks>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId">The instance ID of the durable function.</param>
+        /// <param name="token">The callback token the backend issued for this instance (part of the callback URL). Requests without a valid token are rejected. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of AgravityInfoResponse</returns>
-        ApiResponse<AgravityInfoResponse> HttpTriggerDurableContinueWithHttpInfo(string instanceId, int operationIndex = 0);
+        ApiResponse<AgravityInfoResponse> HttpTriggerDurableContinueWithHttpInfo(string instanceId, string token = default, int operationIndex = 0);
         /// <summary>
         /// 
         /// </summary>
@@ -194,10 +196,11 @@ namespace Agravity.Public.Api
         /// </remarks>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId">The instance ID of the durable function.</param>
+        /// <param name="token">The callback token the backend issued for this instance (part of the callback URL). Requests without a valid token are rejected. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AgravityInfoResponse</returns>
-        System.Threading.Tasks.Task<AgravityInfoResponse> HttpTriggerDurableContinueAsync(string instanceId, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<AgravityInfoResponse> HttpTriggerDurableContinueAsync(string instanceId, string token = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -207,10 +210,11 @@ namespace Agravity.Public.Api
         /// </remarks>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId">The instance ID of the durable function.</param>
+        /// <param name="token">The callback token the backend issued for this instance (part of the callback URL). Requests without a valid token are rejected. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AgravityInfoResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<AgravityInfoResponse>> HttpTriggerDurableContinueWithHttpInfoAsync(string instanceId, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<AgravityInfoResponse>> HttpTriggerDurableContinueWithHttpInfoAsync(string instanceId, string token = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// 
         /// </summary>
@@ -673,11 +677,12 @@ namespace Agravity.Public.Api
         /// </summary>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId">The instance ID of the durable function.</param>
+        /// <param name="token">The callback token the backend issued for this instance (part of the callback URL). Requests without a valid token are rejected. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>AgravityInfoResponse</returns>
-        public AgravityInfoResponse HttpTriggerDurableContinue(string instanceId, int operationIndex = 0)
+        public AgravityInfoResponse HttpTriggerDurableContinue(string instanceId, string token = default, int operationIndex = 0)
         {
-            Agravity.Public.Client.ApiResponse<AgravityInfoResponse> localVarResponse = HttpTriggerDurableContinueWithHttpInfo(instanceId);
+            Agravity.Public.Client.ApiResponse<AgravityInfoResponse> localVarResponse = HttpTriggerDurableContinueWithHttpInfo(instanceId, token);
             return localVarResponse.Data;
         }
 
@@ -686,9 +691,10 @@ namespace Agravity.Public.Api
         /// </summary>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId">The instance ID of the durable function.</param>
+        /// <param name="token">The callback token the backend issued for this instance (part of the callback URL). Requests without a valid token are rejected. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <returns>ApiResponse of AgravityInfoResponse</returns>
-        public Agravity.Public.Client.ApiResponse<AgravityInfoResponse> HttpTriggerDurableContinueWithHttpInfo(string instanceId, int operationIndex = 0)
+        public Agravity.Public.Client.ApiResponse<AgravityInfoResponse> HttpTriggerDurableContinueWithHttpInfo(string instanceId, string token = default, int operationIndex = 0)
         {
             // verify the required parameter 'instanceId' is set
             if (instanceId == null)
@@ -720,6 +726,10 @@ namespace Agravity.Public.Api
             }
 
             localVarRequestOptions.PathParameters.Add("instanceId", Agravity.Public.Client.ClientUtils.ParameterToString(instanceId)); // path parameter
+            if (token != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Agravity.Public.Client.ClientUtils.ParameterToMultiMap("", "token", token));
+            }
 
             localVarRequestOptions.Operation = "PublicGeneralManagementApi.HttpTriggerDurableContinue";
             localVarRequestOptions.OperationIndex = operationIndex;
@@ -744,12 +754,13 @@ namespace Agravity.Public.Api
         /// </summary>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId">The instance ID of the durable function.</param>
+        /// <param name="token">The callback token the backend issued for this instance (part of the callback URL). Requests without a valid token are rejected. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AgravityInfoResponse</returns>
-        public async System.Threading.Tasks.Task<AgravityInfoResponse> HttpTriggerDurableContinueAsync(string instanceId, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<AgravityInfoResponse> HttpTriggerDurableContinueAsync(string instanceId, string token = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
-            Agravity.Public.Client.ApiResponse<AgravityInfoResponse> localVarResponse = await HttpTriggerDurableContinueWithHttpInfoAsync(instanceId, operationIndex, cancellationToken).ConfigureAwait(false);
+            Agravity.Public.Client.ApiResponse<AgravityInfoResponse> localVarResponse = await HttpTriggerDurableContinueWithHttpInfoAsync(instanceId, token, operationIndex, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -758,10 +769,11 @@ namespace Agravity.Public.Api
         /// </summary>
         /// <exception cref="Agravity.Public.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="instanceId">The instance ID of the durable function.</param>
+        /// <param name="token">The callback token the backend issued for this instance (part of the callback URL). Requests without a valid token are rejected. (optional)</param>
         /// <param name="operationIndex">Index associated with the operation.</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AgravityInfoResponse)</returns>
-        public async System.Threading.Tasks.Task<Agravity.Public.Client.ApiResponse<AgravityInfoResponse>> HttpTriggerDurableContinueWithHttpInfoAsync(string instanceId, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Agravity.Public.Client.ApiResponse<AgravityInfoResponse>> HttpTriggerDurableContinueWithHttpInfoAsync(string instanceId, string token = default, int operationIndex = 0, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'instanceId' is set
             if (instanceId == null)
@@ -793,6 +805,10 @@ namespace Agravity.Public.Api
             }
 
             localVarRequestOptions.PathParameters.Add("instanceId", Agravity.Public.Client.ClientUtils.ParameterToString(instanceId)); // path parameter
+            if (token != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Agravity.Public.Client.ClientUtils.ParameterToMultiMap("", "token", token));
+            }
 
             localVarRequestOptions.Operation = "PublicGeneralManagementApi.HttpTriggerDurableContinue";
             localVarRequestOptions.OperationIndex = operationIndex;

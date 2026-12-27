@@ -201,7 +201,7 @@ catch (ApiException e)
 
 <a id="httptriggerdurablecontinue"></a>
 # **HttpTriggerDurableContinue**
-> AgravityInfoResponse HttpTriggerDurableContinue (string instanceId)
+> AgravityInfoResponse HttpTriggerDurableContinue (string instanceId, string token = null)
 
 
 
@@ -225,10 +225,11 @@ namespace Example
             config.BasePath = "http://localhost:7072/api";
             var apiInstance = new PublicGeneralManagementApi(config);
             var instanceId = "instanceId_example";  // string | The instance ID of the durable function.
+            var token = "token_example";  // string | The callback token the backend issued for this instance (part of the callback URL). Requests without a valid token are rejected. (optional) 
 
             try
             {
-                AgravityInfoResponse result = apiInstance.HttpTriggerDurableContinue(instanceId);
+                AgravityInfoResponse result = apiInstance.HttpTriggerDurableContinue(instanceId, token);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -248,7 +249,7 @@ This returns an ApiResponse object which contains the response data, status code
 ```csharp
 try
 {
-    ApiResponse<AgravityInfoResponse> response = apiInstance.HttpTriggerDurableContinueWithHttpInfo(instanceId);
+    ApiResponse<AgravityInfoResponse> response = apiInstance.HttpTriggerDurableContinueWithHttpInfo(instanceId, token);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -266,6 +267,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **instanceId** | **string** | The instance ID of the durable function. |  |
+| **token** | **string** | The callback token the backend issued for this instance (part of the callback URL). Requests without a valid token are rejected. | [optional]  |
 
 ### Return type
 
@@ -285,7 +287,8 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Operation successfull |  -  |
-| **400** | Only if instaceId is null |  -  |
+| **400** | If the instance ID is empty or not a GUID (Code: 42bd7408-bba2-40b2-b77a-9c3fb923aa17) |  -  |
+| **401** | If the callback token is missing or invalid. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -375,7 +378,7 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Operation successfull |  -  |
-| **400** | Only if instaceId is null |  -  |
+| **400** | If the instance ID is empty or has an invalid format (Code: 3413f85a-22f2-44f3-bf7c-ce9d0cf3189c) |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

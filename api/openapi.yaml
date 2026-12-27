@@ -4001,6 +4001,15 @@ paths:
         schema:
           type: string
         style: simple
+      - description: The callback token the backend issued for this instance (part
+          of the callback URL). Requests without a valid token are rejected.
+        explode: true
+        in: query
+        name: token
+        required: false
+        schema:
+          type: string
+        style: form
       responses:
         "200":
           content:
@@ -4013,7 +4022,9 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/agravityErrorResponse"
-          description: Only if instaceId is null
+          description: "If the instance ID is empty or not a GUID (Code: 42bd7408-bba2-40b2-b77a-9c3fb923aa17)"
+        "401":
+          description: If the callback token is missing or invalid.
       tags:
       - Public General Management
   /durable/scch/{instanceId}:
@@ -4041,7 +4052,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/agravityErrorResponse"
-          description: Only if instaceId is null
+          description: "If the instance ID is empty or has an invalid format (Code:\
+            \ 3413f85a-22f2-44f3-bf7c-ce9d0cf3189c)"
       tags:
       - Public General Management
   /helper/userdefinedlists:

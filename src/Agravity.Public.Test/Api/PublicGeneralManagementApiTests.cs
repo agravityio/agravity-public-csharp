@@ -89,7 +89,8 @@ namespace Agravity.Public.Test.Api
         {
             // TODO uncomment below to test the method and replace null with proper value
             //string instanceId = null;
-            //var response = instance.HttpTriggerDurableContinue(instanceId);
+            //string token = null;
+            //var response = instance.HttpTriggerDurableContinue(instanceId, token);
             //Assert.IsType<AgravityInfoResponse>(response);
         }
 

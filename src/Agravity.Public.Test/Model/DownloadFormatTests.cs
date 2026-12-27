@@ -128,6 +128,15 @@ namespace Agravity.Public.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'AiWatermarkPosition'
+        /// </summary>
+        [Fact]
+        public void AiWatermarkPositionTest()
+        {
+            // TODO unit test for the property 'AiWatermarkPosition'
+        }
+
+        /// <summary>
         /// Test the property 'Translations'
         /// </summary>
         [Fact]

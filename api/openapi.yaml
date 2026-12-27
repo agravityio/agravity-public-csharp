@@ -9698,6 +9698,7 @@ components:
         origin: origin
         fallback_thumb: true
         target_filename: target_filename
+        ai_watermark_position: None
         translations:
           key: null
         permissions:
@@ -9741,6 +9742,16 @@ components:
           nullable: true
           type: boolean
         target_filename:
+          nullable: true
+          type: string
+        ai_watermark_position:
+          default: None
+          enum:
+          - None
+          - TopLeft
+          - TopRight
+          - BottomLeft
+          - BottomRight
           nullable: true
           type: string
         translations:
@@ -11189,6 +11200,7 @@ components:
           origin: origin
           fallback_thumb: true
           target_filename: target_filename
+          ai_watermark_position: None
           translations:
             key: null
           permissions:
@@ -11223,6 +11235,7 @@ components:
           origin: origin
           fallback_thumb: true
           target_filename: target_filename
+          ai_watermark_position: None
           translations:
             key: null
           permissions:

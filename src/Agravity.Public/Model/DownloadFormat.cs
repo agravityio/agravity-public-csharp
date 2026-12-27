@@ -33,6 +33,49 @@ namespace Agravity.Public.Model
     public partial class DownloadFormat : IValidatableObject
     {
         /// <summary>
+        /// Defines AiWatermarkPosition
+        /// </summary>
+        [JsonConverter(typeof(StringEnumConverter))]
+        public enum AiWatermarkPositionEnum
+        {
+            /// <summary>
+            /// Enum None for value: None
+            /// </summary>
+            [EnumMember(Value = "None")]
+            None = 1,
+
+            /// <summary>
+            /// Enum TopLeft for value: TopLeft
+            /// </summary>
+            [EnumMember(Value = "TopLeft")]
+            TopLeft = 2,
+
+            /// <summary>
+            /// Enum TopRight for value: TopRight
+            /// </summary>
+            [EnumMember(Value = "TopRight")]
+            TopRight = 3,
+
+            /// <summary>
+            /// Enum BottomLeft for value: BottomLeft
+            /// </summary>
+            [EnumMember(Value = "BottomLeft")]
+            BottomLeft = 4,
+
+            /// <summary>
+            /// Enum BottomRight for value: BottomRight
+            /// </summary>
+            [EnumMember(Value = "BottomRight")]
+            BottomRight = 5
+        }
+
+
+        /// <summary>
+        /// Gets or Sets AiWatermarkPosition
+        /// </summary>
+        [DataMember(Name = "ai_watermark_position", EmitDefaultValue = true)]
+        public AiWatermarkPositionEnum? AiWatermarkPosition { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="DownloadFormat" /> class.
         /// </summary>
         /// <param name="id">id.</param>
@@ -43,6 +86,7 @@ namespace Agravity.Public.Model
         /// <param name="origin">origin.</param>
         /// <param name="fallbackThumb">fallbackThumb.</param>
         /// <param name="targetFilename">targetFilename.</param>
+        /// <param name="aiWatermarkPosition">aiWatermarkPosition (default to AiWatermarkPositionEnum.None).</param>
         /// <param name="translations">translations.</param>
         /// <param name="permissions">permissions.</param>
         /// <param name="name">name.</param>
@@ -55,7 +99,7 @@ namespace Agravity.Public.Model
         /// <param name="modifiedBy">modifiedBy.</param>
         /// <param name="pk">pk.</param>
         /// <param name="etag">etag.</param>
-        public DownloadFormat(string id = default, string entityType = default, List<DynamicImageOperation> operations = default, string extension = default, string assetType = default, string origin = default, bool? fallbackThumb = default, string targetFilename = default, Dictionary<string, Dictionary<string, object>> translations = default, List<PermissionEntity> permissions = default, string name = default, string description = default, Dictionary<string, object> addProperties = default, string status = default, DateTime? createdDate = default, string createdBy = default, DateTime? modifiedDate = default, string modifiedBy = default, string pk = default, string etag = default)
+        public DownloadFormat(string id = default, string entityType = default, List<DynamicImageOperation> operations = default, string extension = default, string assetType = default, string origin = default, bool? fallbackThumb = default, string targetFilename = default, AiWatermarkPositionEnum? aiWatermarkPosition = AiWatermarkPositionEnum.None, Dictionary<string, Dictionary<string, object>> translations = default, List<PermissionEntity> permissions = default, string name = default, string description = default, Dictionary<string, object> addProperties = default, string status = default, DateTime? createdDate = default, string createdBy = default, DateTime? modifiedDate = default, string modifiedBy = default, string pk = default, string etag = default)
         {
             this.Id = id;
             this.EntityType = entityType;
@@ -65,6 +109,7 @@ namespace Agravity.Public.Model
             this.Origin = origin;
             this.FallbackThumb = fallbackThumb;
             this.TargetFilename = targetFilename;
+            this.AiWatermarkPosition = aiWatermarkPosition;
             this.Translations = translations;
             this.Permissions = permissions;
             this.Name = name;
@@ -215,6 +260,7 @@ namespace Agravity.Public.Model
             sb.Append("  Origin: ").Append(Origin).Append("\n");
             sb.Append("  FallbackThumb: ").Append(FallbackThumb).Append("\n");
             sb.Append("  TargetFilename: ").Append(TargetFilename).Append("\n");
+            sb.Append("  AiWatermarkPosition: ").Append(AiWatermarkPosition).Append("\n");
             sb.Append("  Translations: ").Append(Translations).Append("\n");
             sb.Append("  Permissions: ").Append(Permissions).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");

@@ -2,23 +2,28 @@
 # The OpenAPI Generator rewrites both ./src and ./docs as generated output.
 # Do not place hand-written documentation under ./docs because it can be overwritten on the next generation run.
 # Keep manual repository documentation in a stable non-generated location such as the repository root.
+#   -NoPrompt: run without waiting for key presses, without opening the editor and without preparing a release (no commit, tag or push)
+param ([switch]$NoPrompt)
+
+function Wait-Key {
+    param ([string]$Message = "Press any key to continue ...")
+    if ($NoPrompt) { return }
+    Write-Host $Message
+    $null = $Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown")
+}
 
 # check if $env:API_KEY is set, if not: exit
 if ($null -eq $env:AGRAVITY_OPEN_API_KEY) {
     Write-Host "Please set AGRAVITY_OPEN_API_KEY environment variable"
-    # wait for user input
-    Write-Host "Press any key to continue ..."
-    $null = $Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown")
-    exit
+    Wait-Key
+    exit 1
 }
 
 # check if $env:API_KEY is set, if not: exit
 if ($null -eq $env:OPENAPI_GENERATOR) {
     Write-Host "Please set OPENAPI_GENERATOR path to the openapi-generator-cli.jar"
-    # wait for user input
-    Write-Host "Press any key to continue ..."
-    $null = $Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown")
-    exit
+    Wait-Key
+    exit 1
 }
 
 function Get-LockedFiles {
@@ -154,10 +159,8 @@ $hadPreExistingChanges = $initialGitStatus.Count -gt 0
 $version = (Invoke-RestMethod -Uri http://localhost:7072/api/version  -Headers @{"x-functions-key" = $env:AGRAVITY_OPEN_API_KEY} -Method Get -ContentType "application/json" -ErrorAction SilentlyContinue)
 if ($null -eq $version) {
     Write-Host "Please start backend before generating API"
-    # wait for user input
-    Write-Host "Press any key to continue ..."
-    $null = $Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown")
-    exit
+    Wait-Key
+    exit 1
 }
 
 $apiVersion = $version.version
@@ -165,17 +168,13 @@ $apiVersion = $version.version
 # check if apiVersion is valid
 if ($null -eq $apiVersion) {
     Write-Host "Please provide apiVersion as parameter"
-    # wait for user input
-    Write-Host "Press any key to continue ..."
-    $null = $Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown")
-    exit
+    Wait-Key
+    exit 1
 }
 # echo apiVersion
 Write-Host "Generate API with apiVersion: $apiVersion"
 
-# wait for user input
-Write-Host "Press any key to continue ..."
-$null = $Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown")
+Wait-Key
 
 Write-Host "Delete all generated folders (.\src, .\docs) and files (.\openapi.json, .\out\Agravity.Public.$apiVersion.nupkg) without error output"
 
@@ -189,8 +188,7 @@ if ($lockedGeneratedFiles.Count -gt 0) {
         Write-Host ("... and {0} more locked files." -f ($lockedGeneratedFiles.Count - 10))
     }
 
-    Write-Host "Press any key to continue ..."
-    $null = $Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown")
+    Wait-Key
     exit 1
 }
 
@@ -208,8 +206,8 @@ Invoke-WebRequest -Uri "http://localhost:7072/api/openapi/v3.json" -Headers @{"x
 # check if openapi.json exists and is not empty; if not: exit
 if (!(Test-Path "openapi.json") -or (Get-Content "openapi.json" -Raw) -eq "") {
     Write-Host "openapi.json is empty or does not exist"
-    $null = $Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown")
-    exit
+    Wait-Key
+    exit 1
 }
 
 # the backend documents the default None, but a missing ai_content means unchanged: with the default every bulk update would reset the AI involvement
@@ -347,12 +345,15 @@ Write-Host "Package prepared: $packagePath"
 Write-Host "Publishing is handled by GitHub Actions after you commit and push a matching git tag."
 Write-Host ("Next release tag: {0}" -f $apiVersion)
 
-if (Test-Path $releaseNotesPath) {
+if (-not $NoPrompt -and (Test-Path $releaseNotesPath)) {
     code.cmd $releaseNotesPath
 }
 
-Write-Host ("Apply the reviewed release notes summary to changelog.md and create the local release commit/tag for version {0}? (y/n)" -f $apiVersion)
-$prepareRelease = Read-Host
+$prepareRelease = "n"
+if (-not $NoPrompt) {
+    Write-Host ("Apply the reviewed release notes summary to changelog.md and create the local release commit/tag for version {0}? (y/n)" -f $apiVersion)
+    $prepareRelease = Read-Host
+}
 
 if ($prepareRelease -eq "y") {
     $reviewedReleaseNotes = Get-Content $releaseNotesPath -Raw
@@ -477,5 +478,4 @@ else {
     Write-Host "When you are ready, push a commit and the tag $apiVersion to trigger the publish workflow."
 }
 
-Write-Host "Press any key to finish."
-$null = $Host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown")
+Wait-Key "Press any key to finish."
